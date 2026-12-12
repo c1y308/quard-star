@@ -23,6 +23,13 @@ SECTIONS
 
 
 	.rodata : {
+        . = ALIGN(8);
+        __driver_init_start = .;
+        KEEP(*(.initcall.driver))
+        __driver_init_end = .;
+        __probe_init_start = .;
+        KEEP(*(.initcall.probe))
+        __probe_init_end = .;
 		*(.rodata .rodata.*)
 		. = ALIGN(4K);
 	} >ram

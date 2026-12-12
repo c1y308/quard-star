@@ -1,7 +1,7 @@
 #ifndef TOS_VIRTIO_H__
 #define TOS_VIRTIO_H__
 
-#include <timeros/bio.h>
+#include <timeros/types.h>
 
 // virtio 设备的MMIO寄存器的偏移地址
 #define	VIRTIO_MMIO_MAGIC_VALUE		    0x000   // 0x74726976
@@ -33,8 +33,6 @@
 #define	VIRTIO_MMIO_CONFIG	            0x100	/* requires version 2 */
 
 
-// quard_star的virtio起始地址
-#define VIRTIO0 0x10100000
 
 // status register bits, from qemu virtio_config.h
 #define VIRTIO_CONFIG_S_ACKNOWLEDGE 1
@@ -102,12 +100,5 @@ struct virtio_blk_req {
 	u64 sector;
 };
 
-
-// 初始化virtio
-void virtio_disk_init();
-
-// 磁盘读写
-void virtio_disk_rw(struct buf *, int );
-void virtio_disk_intr(void);
 
 #endif

@@ -9,7 +9,10 @@ INCLUDE:=-I../include
 LIB = ../lib
 BIN_DIR = ../../output/user/bin
 
-all: $(BIN_DIR) initproc xec user_shell time thread_test thread_main_exit thread_capacity_test thread_process_exit filetest_simple filetest_persist filetest_fd
+all: $(BIN_DIR) initproc xec user_shell time thread_test thread_main_exit thread_capacity_test thread_process_exit filetest_simple filetest_persist filetest_fd io_test fs_thread_test exit_io_test exec_failtest
+
+io_test: io_test.c $(LIB)/*.c
+	${CC} ${CFLAGS} $(INCLUDE) -T user.ld $^ -o $(BIN_DIR)/io_test
 
 filetest_simple: filetest_simple.c $(LIB)/*.c
 	${CC} ${CFLAGS} $(INCLUDE) -T user.ld $^ -o $(BIN_DIR)/filetest_simple
@@ -63,3 +66,12 @@ objdump_xec:
 .PHONY: all clean
 clean:
 	rm -f $(BIN_DIR)/*
+
+fs_thread_test: fs_thread_test.c $(LIB)/*.c
+	${CC} ${CFLAGS} $(INCLUDE) -T user.ld $^ -o $(BIN_DIR)/fs_thread_test
+
+exit_io_test: exit_io_test.c $(LIB)/*.c
+	${CC} ${CFLAGS} $(INCLUDE) -T user.ld $^ -o $(BIN_DIR)/exit_io_test
+
+exec_failtest: exec_failtest.c $(LIB)/*.c
+	${CC} ${CFLAGS} $(INCLUDE) -T user.ld $^ -o $(BIN_DIR)/exec_failtest

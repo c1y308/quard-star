@@ -50,17 +50,27 @@ static struct buf *bget(int dev, int blockno)
 	return 0;
 }
 
-const int R = 0;
-const int W = 1;
+static void transfer(struct buf *b, bool write)
+{
+    Device *dev;
+    int error = block_device_find(b->dev, &dev);
+    if (!error) error = write ? block_device_write(dev, (u64)b->blockno, b->data)
+                              : block_device_read(dev, (u64)b->blockno, b->data);
+    if (error) {
+        printk("block I/O failed: dev=%d sector=%d error=%d\n", b->dev, b->blockno, error);
+        panic("block cache I/O failed");
+    }
+}
 
 // Return a buf with the contents of the indicated block.
 // 返回一个存在有效数据的缓存块    
 struct buf *bread(int dev, int blockno)
 {
+    fs_assert_locked();
 	struct buf *b;
 	b = bget(dev, blockno); 
 	if (!b->valid) {
-		virtio_disk_rw(b, R);
+		transfer(b, false);
 		b->valid = 1;
 	}
 	return b;
@@ -70,13 +80,15 @@ struct buf *bread(int dev, int blockno)
 // 将缓存块写到相应磁盘块
 void bwrite(struct buf *b)
 {
-	virtio_disk_rw(b, W);
+    fs_assert_locked();
+	transfer(b, true);
 }
 
 // Release a buffer.
 // Move to the head of the most-recently-used list.
 void brelse(struct buf *b)
 {
+    fs_assert_locked();
 	b->refcnt--;
 	if (b->refcnt == 0) {
 		// no one is waiting for it.
@@ -91,10 +103,22 @@ void brelse(struct buf *b)
 
 void bpin(struct buf *b)
 {
+    fs_assert_locked();
 	b->refcnt++;
 }
 
 void bunpin(struct buf *b)
 {
+    fs_assert_locked();
 	b->refcnt--;
 }
+
+#ifdef TIMEROS_SCHED_SELFTEST
+unsigned selftest_cache_refs(void)
+{
+    fs_assert_locked();
+    unsigned refs = 0;
+    for (unsigned i = 0; i < NBUF; ++i) refs += bcache.buf[i].refcnt;
+    return refs;
+}
+#endif

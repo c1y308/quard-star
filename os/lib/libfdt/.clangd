@@ -1,0 +1,12 @@
+# fdt.h expects the caller to include the environment types first.
+# Supply that context when clangd parses the header on its own.
+If:
+  PathMatch: fdt\.h
+CompileFlags:
+  Add: [-include, libfdt_env.h]
+---
+# Source files include libfdt.h before the internal header.
+If:
+  PathMatch: libfdt_internal\.h
+CompileFlags:
+  Add: [-include, libfdt.h]

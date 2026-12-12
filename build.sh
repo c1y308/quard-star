@@ -106,7 +106,9 @@ dd of=fw.bin bs=1k count=32k if=/dev/zero
 dd of=fw.bin bs=1k conv=notrunc seek=0 if=$SHELL_FOLDER/output/lowlevelboot/lowlevel_fw.bin
 # 写入 quard_star_sbi.dtb 地址偏移量为 512K，因此 fdt的地址偏移量为 0x80000
 dd of=fw.bin bs=1k conv=notrunc seek=512 if=$SHELL_FOLDER/output/opensbi/quard_star_sbi.dtb
-# U-Boot 构建及其 DTB 加载当前均已禁用，保留此区域为空。
+# Kernel DTB is independent of the OpenSBI domain/device description.
+dtc -I dts -O dtb -o "$SHELL_FOLDER/output/os/quard_star_kernel.dtb" "$SHELL_FOLDER/dts/quard_star_kernel.dts"
+dd of=fw.bin bs=1k conv=notrunc seek=1024 if="$SHELL_FOLDER/output/os/quard_star_kernel.dtb"
 # 写入 fw_jump.bin 地址偏移量为 2K*1K= 0x200000，因此 fw_jump.bin的地址偏移量为  0x200000
 dd of=fw.bin bs=1k conv=notrunc seek=2k if=$SHELL_FOLDER/output/opensbi/fw_jump.bin
 # 写入 trusted_domain.bin,地址偏移量为 1K*4K = 0x400000，因此 trusted_domain.bin的地址偏移量为  0x400000

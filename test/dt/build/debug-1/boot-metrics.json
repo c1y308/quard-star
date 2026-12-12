@@ -1,0 +1,29 @@
+{
+  "measurement": "kernel resource preparation through device readiness, including SBI diagnostic printing; QEMU virtual time",
+  "records": [
+    {
+      "device_tree": 1,
+      "irq_debug": 1,
+      "kernel_bin_bytes": 90112,
+      "elf_size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  86016\t   4096\t 405504\t 495616\t  79000\t/home/c1y308/quard-star/quard-star/test/dt/build/debug-1/metrics/kernel.elf\n",
+      "sha256": "7c9e360a2a7be9965157b515a72f3c19f5c9ac5473c78c733ef687c1062ac2ea",
+      "samples": [
+        {
+          "ticks": 205240,
+          "frequency_hz": 10000000,
+          "microseconds": 20524.0
+        },
+        {
+          "ticks": 210360,
+          "frequency_hz": 10000000,
+          "microseconds": 21036.0
+        },
+        {
+          "ticks": 210951,
+          "frequency_hz": 10000000,
+          "microseconds": 21095.1
+        }
+      ]
+    }
+  ]
+}

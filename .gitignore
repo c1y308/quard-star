@@ -10,6 +10,20 @@
 /opensbi-1.2/build/
 /trusted_domain/build/
 /test/uart/build/
+/test/sched/build/
+/test/waitqueue/build/
+/test/idle/build/
+/test/irq/build/
+/test/mutex/build/
+/test/uartio/build/
+/test/diskio/build/
+/test/fsio/build/
+/test/cancel/build/
+/test/exit/build/
+/test/procwait/build/
+/test/device/build/
+/test/common/__pycache__/
+/os/.irq-debug-config
 
 # ===== 日志 =====
 *.log

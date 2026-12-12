@@ -3,7 +3,7 @@
     .align 2
 kernel_trap_entry:
     # Preserve every interrupted register before calling C on the kernel stack.
-    addi sp, sp, -256
+    addi sp, sp, -272
     sd x1,   8(sp)
     sd x3,  24(sp)
     sd x4,  32(sp)
@@ -35,8 +35,20 @@ kernel_trap_entry:
     sd x30,240(sp)
     sd x31,248(sp)
 
+    # Like NXOS riscv64 context.h, preserve trap CSRs separately from the
+    # SIE-only critical-section API. A handler must not change our return PC
+    # or the SPP/SPIE state consumed by SRET.
+    csrr t0, sepc
+    sd t0, 256(sp)
+    csrr t0, sstatus
+    sd t0, 264(sp)
+
     call trap_from_kernel
 
+    ld t0, 256(sp)
+    csrw sepc, t0
+    ld t0, 264(sp)
+    csrw sstatus, t0
     ld x1,   8(sp)
     ld x3,  24(sp)
     ld x4,  32(sp)
@@ -67,5 +79,5 @@ kernel_trap_entry:
     ld x29,232(sp)
     ld x30,240(sp)
     ld x31,248(sp)
-    addi sp, sp, 256
+    addi sp, sp, 272
     sret

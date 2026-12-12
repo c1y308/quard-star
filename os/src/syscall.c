@@ -1,5 +1,8 @@
 #include <timeros/os.h>
 #include <timeros/fs.h>
+#ifdef TIMEROS_SCHED_SELFTEST
+#include <selftest.h>
+#endif
 
 static int user_page(u64 va, int write, unsigned char **physical)
 {
@@ -61,48 +64,86 @@ static int user_name(u64 va, char name[EFS_NAME_MAX + 1])
     return -1;
 }
 
+/* A disk syscall owns FS across every bounce-buffer chunk and offset update.
+ * Character I/O only snapshots its static endpoint under FS, then unlocks. */
 static efs_ssize syscall_read(size_t fd, u64 user, size_t len)
 {
-    // Reading a file writes into the user buffer.
-    if (fd >= MAX_FD || !current_proc()->fds[fd] || user_range(user, len, 1) < 0)
-        return -1;
-
+    if (fd >= MAX_FD || user_range(user, len, 1) < 0 || fs_lock_interruptible() < 0) return -1;
+    int kind = fs_fd_kind_locked(current_proc(), fd);
+    if (kind < 0 || !len || kind != FILE_DISK) {
+        fs_unlock();
+        if (kind < 0) return -1;
+        if (!len) return 0;
+        if (kind != FILE_STDIN) return -1;
+        Device *dev;
+        unsigned char byte;
+        if ((dev = board_console()) == 0 || char_device_read(dev, &byte, 1) != 1) return -1;
+        return copy_to_user(user, &byte, 1) < 0 ? -1 : 1;
+    }
     unsigned char buf[EFS_BLOCK_SIZE];
+    efs_ssize result = 0;
     size_t done = 0;
     while (done < len) {
         size_t n = len - done;
         if (n > sizeof(buf)) n = sizeof(buf);
-        efs_ssize result = fs_read(current_proc(), fd, buf, n);
-        if (result < 0) return done ? (efs_ssize)done : -1;
-        if (result && copy_to_user(user + done, buf, result) < 0) return -1;
-        done += result;
-        if ((efs_size)result < n) break;
+        efs_ssize got = fs_read_locked(current_proc(), fd, buf, n);
+        if (got < 0) { result = done ? (efs_ssize)done : -1; goto out_read; }
+        if (got && copy_to_user(user + done, buf, got) < 0) { result = -1; goto out_read; }
+        done += got;
+#ifdef TIMEROS_SCHED_SELFTEST
+        if (test_fs_chunk_action) test_fs_chunk_action();
+#endif
+        if ((efs_size)got < n) break;
     }
-    return done;
+    result = done;
+out_read:
+    fs_unlock();
+    return result;
 }
 
 static efs_ssize syscall_write(size_t fd, u64 user, size_t len)
 {
-    // Writing a file reads from the user buffer.
-    if (fd >= MAX_FD || !current_proc()->fds[fd] || user_range(user, len, 0) < 0)
-        return -1;
-
     unsigned char buf[EFS_BLOCK_SIZE];
+    if (fd >= MAX_FD || user_range(user, len, 0) < 0 || fs_lock_interruptible() < 0) return -1;
+    int kind = fs_fd_kind_locked(current_proc(), fd);
+    if (kind < 0 || !len || kind != FILE_DISK) {
+        fs_unlock();
+        if (kind < 0) return -1;
+        if (!len) return 0;
+        if (kind != FILE_STDOUT) return -1;
+        size_t done = 0;
+        while (done < len) {
+            size_t n = len - done;
+            if (n > sizeof(buf)) n = sizeof(buf);
+            if (copy_from_user(buf, user + done, n) < 0) return -1;
+            for (size_t i = 0; i < n; ++i) sbi_console_putchar(buf[i]);
+            done += n;
+        }
+        return done;
+    }
+    efs_ssize result = 0;
     size_t done = 0;
     while (done < len) {
         size_t n = len - done;
         if (n > sizeof(buf)) n = sizeof(buf);
-        if (copy_from_user(buf, user + done, n) < 0) return -1;
-        efs_ssize result = fs_write(current_proc(), fd, buf, n);
-        if (result < 0) return done ? (efs_ssize)done : -1;
-        done += result;
-        if ((efs_size)result < n) break;
+        if (copy_from_user(buf, user + done, n) < 0) { result = -1; goto out_write; }
+        efs_ssize put = fs_write_locked(current_proc(), fd, buf, n);
+        if (put < 0) { result = done ? (efs_ssize)done : -1; goto out_write; }
+        done += put;
+#ifdef TIMEROS_SCHED_SELFTEST
+        if (test_fs_chunk_action) test_fs_chunk_action();
+#endif
+        if ((efs_size)put < n) break;
     }
-    return done;
+    result = done;
+out_write:
+    fs_unlock();
+    return result;
 }
 
 uint64_t __SYSCALL(size_t id, reg_t arg1, reg_t arg2, reg_t arg3)
 {
+    task_exit_if_requested();
     char name[EFS_NAME_MAX + 1];
     switch (id) {
     case __NR_write:

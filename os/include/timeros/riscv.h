@@ -111,13 +111,29 @@ static inline void sfence_vma()
 // 关闭中断
 static inline void intr_off()
 {
-  w_sstatus(r_sstatus() & ~SSTATUS_SIE);
+  asm volatile("csrc sstatus, %0" : : "r" (SSTATUS_SIE) : "memory");
 }
 
 // 打开中断
 static inline void intr_on()
 {
-  w_sstatus(r_sstatus() | SSTATUS_SIE);
+  asm volatile("csrs sstatus, %0" : : "r" (SSTATUS_SIE) : "memory");
+}
+
+/* Only SIE is saved/restored, never another context's SPP/SPIE/SUM. */
+/* Internal raw operations: scheduler exclusion is not a caller-owned pair. */
+static inline reg_t irq_save_raw(void)
+{
+  reg_t status;
+  asm volatile("csrrc %0, sstatus, %1" : "=r" (status)
+               : "r" (SSTATUS_SIE) : "memory");
+  return status & SSTATUS_SIE;
+}
+
+static inline void irq_restore_raw(reg_t sie)
+{
+  if (sie & SSTATUS_SIE) intr_on();
+  else intr_off();
 }
 
 // 返回设备中断是否已开启

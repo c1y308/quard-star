@@ -4,6 +4,7 @@
 typedef struct ProcessControlBlock ProcessControlBlock;
 
 #include <timeros/types.h>
+#include <timeros/address.h>
 #include <timeros/assert.h>
 #include <timeros/stdio.h>
 
@@ -60,8 +61,13 @@ typedef struct {
     u64 p_memsz;
     u64 p_align;
 } elf64_phdr_t;
-/* Load ELF from the root easy-fs inode into a new process address space. */
-int load_elf(unsigned inode, ProcessControlBlock *proc, u64 *entry);
+/* Own only image resources, never copy PCB queues, lifecycle or descriptors. */
+typedef struct loaded_image {
+    PageTable pagetable;
+    u64 base_size, ustack_base, entry;
+} LoadedImage;
+/* Caller owns FS and supplies an empty initialized page table. */
+int load_elf(unsigned inode, LoadedImage *image);
 void load_initproc(void);
 
 #endif

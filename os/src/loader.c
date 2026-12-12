@@ -1,5 +1,8 @@
 #include <timeros/os.h>
 #include <timeros/fs.h>
+#ifdef TIMEROS_SCHED_SELFTEST
+#include <selftest.h>
+#endif
 
 static u8 flags_to_mmap_prot(u32 flags)
 {
@@ -11,7 +14,11 @@ static u8 flags_to_mmap_prot(u32 flags)
 static int read_exact(efs_u32 id, u64 offset, void *dst, size_t len)
 {
     if (offset > 0xffffffffU) return -1;
-    return efs_read_at(fs_instance(), id, (efs_u32)offset, dst, len) == (efs_ssize)len ? 0 : -1;
+    int result = efs_read_at(fs_instance(), id, (efs_u32)offset, dst, len) == (efs_ssize)len ? 0 : -1;
+#ifdef TIMEROS_SCHED_SELFTEST
+    if (test_exec_read_action) test_exec_read_action();
+#endif
+    return result;
 }
 
 static int program_header(efs_u32 id, const elf64_ehdr_t *ehdr,
@@ -20,8 +27,9 @@ static int program_header(efs_u32 id, const elf64_ehdr_t *ehdr,
     return read_exact(id, ehdr->e_phoff + (u64)index * sizeof(*phdr), phdr, sizeof(*phdr));
 }
 
-int load_elf(unsigned id, ProcessControlBlock *proc, u64 *entry)
+int load_elf(unsigned id, LoadedImage *proc)
 {
+    fs_assert_locked();
     EfsDiskInode file;
     elf64_ehdr_t ehdr;
     if (efs_inode(fs_instance(), id, &file) < 0 || file.type != EFS_FILE ||
@@ -83,14 +91,21 @@ int load_elf(unsigned id, ProcessControlBlock *proc, u64 *entry)
     PageTableEntry *start = find_pte(&proc->pagetable,
         floor_virts(virt_addr_from_size_t(ehdr.e_entry)));
     if (!start || (start->bits & (PTE_U | PTE_X)) != (PTE_U | PTE_X)) return -1;
-    *entry = ehdr.e_entry;
+    proc->entry = ehdr.e_entry;
     return 0;
 }
 
 void load_initproc(void)
 {
+    fs_lock();
     efs_u32 id;
     if (efs_lookup(fs_instance(), "initproc", &id) < 0) panic("initproc missing from easy-fs");
     ProcessControlBlock *proc = allocproc();
-    if (!proc || load_elf(id, proc, &proc->entry) < 0) panic("cannot load initproc ELF");
+    if (!proc) panic("cannot allocate initproc");
+    LoadedImage image = {.pagetable = proc->pagetable};
+    if (load_elf(id, &image) < 0) panic("cannot load initproc ELF");
+    proc->base_size = image.base_size;
+    proc->ustack_base = image.ustack_base;
+    proc->entry = image.entry;
+    fs_unlock();
 }

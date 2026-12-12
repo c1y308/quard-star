@@ -1,0 +1,8 @@
+71c367fbc701556e2ab3f556b12a3662d8e1aa30dbd961ccc2188ca2a3c898cc  u-boot-2023.04/scripts/dtc/libfdt/fdt.c
+9f27845fd30ab581f41e003ceb81cf86f3c37f99f6e05a7370923901718837a5  u-boot-2023.04/scripts/dtc/libfdt/fdt_ro.c
+6eccc76d37f8789c6af9a50d6bfc7cbc5c281edc95ee93100294d6ada039d931  u-boot-2023.04/scripts/dtc/libfdt/fdt_strerror.c
+0841a268996ad929ee062303409b9f1bd536c1dfce8516fc121bed3331e41f4e  u-boot-2023.04/scripts/dtc/libfdt/fdt.h
+7c03a89c45f1fb91c0fdf44eefda4380d72ed8db4fd4d7dd1f73830dc1deffd6  u-boot-2023.04/scripts/dtc/libfdt/libfdt.h
+60b5b50538246a5ec265b52425c89ada993406a4acf35c8c3643be9feb8a2134  u-boot-2023.04/scripts/dtc/libfdt/libfdt_internal.h
+273bb264cacd60bb005cfa558bee084558469b9107eaf40d7e1362571ed1bc94  u-boot-2023.04/scripts/dtc/libfdt/libfdt_env.h
+3139f288c2e4cbe4a8c0e8c13c82661f3c798d446e1fbbc27a48a69aa7b4ec0d  u-boot-2023.04/Licenses/bsd-2-clause.txt

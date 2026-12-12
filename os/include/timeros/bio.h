@@ -8,7 +8,6 @@
 // 缓存块
 struct buf {
 	int valid; // 记录是否数据从磁盘读取到内存，首次记录目标块时会标记为0
-	int disk; // does disk "own" buf?
 	int dev;  // 设备号
 	int blockno; // 缓冲对应的硬盘块号
 	int refcnt;  //记录有多少进程在使用该缓冲块

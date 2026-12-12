@@ -4,18 +4,25 @@
 #include <timeros/types.h>
 #include <timeros/address.h>
 #include <timeros/context.h>
+#include <timeros/irqstate.h>
+#include <timeros/waitqueue.h>
 
 /* 最大任务数, 由 task.c 移至此处, 便于 loader.c 等模块共享 */
 #define MAX_TASKS 10
 #define MAX_THREADS 32
 #define MAX_FD 32
+#define MAX_HELD_LOCKS 2
 typedef struct OpenFile OpenFile;
+struct wait_queue;
+struct wait_entry;
+struct sleep_mutex;
 
 typedef enum TaskState
 {
 	UnInit, // 未初始化
     Ready, // 准备运行
     Running, // 正在运行
+    Blocked, // 在显式等待队列中，不可调度
     Zombie, // 已退出，等待 waittid 或父进程 wait 回收
 }TaskState;
 
@@ -31,6 +38,9 @@ typedef struct ProcessControlBlock
     int live_threads;
     bool used;
     bool zombie;
+    bool exiting;
+    bool cleanup_done;
+    WaitQueue child_exit_wait;
     bool tid_used[MAX_THREADS];
     OpenFile *fds[MAX_FD];
 } ProcessControlBlock;
@@ -47,6 +57,15 @@ typedef struct TaskControlBlock
     u64 kstack_paddr;
     u64 ustack;                 // 用户栈顶
     int exit_code;
+    struct wait_queue *wait_queue;
+    struct wait_entry *wait_entry;
+    bool exit_requested;
+    bool wait_interruptible;
+    struct sleep_mutex *held_locks[MAX_HELD_LOCKS];
+    unsigned held_count;
+#if TIMEROS_IRQ_DEBUG
+    IrqState irq_state;
+#endif
 } TaskControlBlock;
 
 /* 初始化应用程序 */
@@ -57,6 +76,7 @@ u64 get_current_trap_cx();
 u64 current_thread_user_token();
 /* 任务调度*/
 void schedule();
+int scheduler_is_started(void);
 /* 启动第一个任务*/
 void run_first_task();
 /* 初始化所有进程控制块为 UnInit */
@@ -82,5 +102,7 @@ void exit_current_and_run_next(u64 exit_code);
 int wait();
 int thread_create(u64 entry, u64 arg, u64 return_stub);
 void thread_exit(int code);
+/* SIE=0, at an unwound resource-free boundary. Never returns if exiting. */
+void task_exit_if_requested(void);
 int waittid(u64 tid);
 #endif

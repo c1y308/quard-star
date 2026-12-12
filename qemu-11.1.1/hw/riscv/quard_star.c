@@ -90,6 +90,9 @@ static void quard_star_cpu_create(MachineState *machine)
                                 base_hartid, &error_abort);
         object_property_set_int(OBJECT(&s->soc[i]), "num-harts",
                                 hart_count, &error_abort);
+        /* Reset every hart directly to the MROM startup code. */
+        qdev_prop_set_uint64(DEVICE(&s->soc[i]), "resetvec",
+                            quard_star_memmap[QUARD_STAR_MROM].base);
         sysbus_realize(SYS_BUS_DEVICE(&s->soc[i]), &error_abort);
     }
 }
@@ -160,7 +163,7 @@ static void quard_star_memory_create(MachineState *machine)
                                 quard_star_memmap[QUARD_STAR_MROM].base, mask_rom);
     /* 从0号cpu开始加载复位程序，随后跳转到 flash位置开始执行*/
     riscv_setup_rom_reset_vec(machine, &s->soc[0], 
-                              quard_star_memmap[QUARD_STAR_FLASH].base,
+                                 quard_star_memmap[QUARD_STAR_FLASH].base,
                               quard_star_memmap[QUARD_STAR_MROM].base,
                               quard_star_memmap[QUARD_STAR_MROM].size,
                               0x0, 0x0);

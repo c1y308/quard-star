@@ -4,6 +4,9 @@
 
 #include <stdarg.h>
 #include <timeros/types.h>
+#include <timeros/device.h>
+#include <timeros/board.h>
+#include <timeros/platform.h>
 #include <timeros/address.h>
 #include <timeros/assert.h>
 #include <timeros/context.h>
@@ -20,6 +23,9 @@
 #include <timeros/bio.h>
 #include <timeros/fs.h>
 #include <timeros/irq.h>
+#include <timeros/waitqueue.h>
+#include <timeros/irqstate.h>
+#include <timeros/mutex.h>
 
 /* trap.c */
 extern void trap_init();
@@ -27,6 +33,7 @@ extern void trap_handler();
 extern void trap_return();
 extern void set_kernel_trap_entry();
 extern void kernel_trap_entry(void);
+int in_hard_interrupt(void);
 /* kerneltrap.S*/
 extern void __alltraps(void);
 extern void __restore(TrapContext *next);

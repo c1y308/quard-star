@@ -1,4 +1,7 @@
 #include <timeros/os.h>
+#ifdef TIMEROS_SCHED_SELFTEST
+#include <selftest.h>
+#endif
 
 PhysAddr phys_addr_from_size_t(uint64_t v) {
     PhysAddr addr;
@@ -199,6 +202,15 @@ void StackFrameAllocator_dealloc(StackFrameAllocator *allocator, PhysPageNum ppn
 
 
 StackFrameAllocator FrameAllocatorImpl;
+#ifdef TIMEROS_SCHED_SELFTEST
+/* Read-only accounting for lifecycle tests; absent from normal firmware. */
+u64 selftest_free_pages(void)
+{
+    assert(!intr_get());
+    return FrameAllocatorImpl.end - FrameAllocatorImpl.current +
+           (u64)(FrameAllocatorImpl.recycled.top + 1);
+}
+#endif
 extern char kernelend[];
 void frame_alloctor_init()
 {
@@ -260,6 +272,13 @@ PageTableEntry* find_pte_create(PageTable* pt,VirtPageNum vpn)
 
 PhysPageNum kalloc(void)
 {
+#ifdef TIMEROS_SCHED_SELFTEST
+    if (test_alloc_fail_after == 0) {
+        ++test_alloc_failure_count;
+        return (PhysPageNum){.value = 0};
+    }
+    if (test_alloc_fail_after > 0) --test_alloc_fail_after;
+#endif
     PhysPageNum frame =  StackFrameAllocator_alloc(&FrameAllocatorImpl);
     return frame;
 }
@@ -321,6 +340,10 @@ void PageTable_map(PageTable* pt,VirtAddr va, PhysAddr pa, u64 size ,uint8_t pte
 /* 可失败的单页映射；失败时回滚本次创建的页表层级。 */
 int PageTable_try_map(PageTable* pt, u64 va, u64 pa, uint8_t flags)
 {
+#ifdef TIMEROS_SCHED_SELFTEST
+    if (test_map_fail_after == 0) { ++test_map_failure_count; return -1; }
+    if (test_map_fail_after > 0) --test_map_fail_after;
+#endif
     if (!pt->root_ppn.value || !pa || va >= MAXVA || (va & (PAGE_SIZE - 1)) ||
         (pa & (PAGE_SIZE - 1)))
         return -1;
@@ -479,13 +502,14 @@ PageTable kvmmake(void)
     // map kernel data and the physical RAM we'll make use of. 
     PageTable_map(&pt,virt_addr_from_size_t((u64)etext),phys_addr_from_size_t((u64)etext ), \
                     PHYSTOP - (u64)etext , PTE_R | PTE_W ) ;
-    // easy-fs accesses virtio after paging is enabled (exec and file syscalls).
-    PageTable_map(&pt, virt_addr_from_size_t(VIRTIO0), phys_addr_from_size_t(VIRTIO0),
-                    PAGE_SIZE, PTE_R | PTE_W);
-    PageTable_map(&pt, virt_addr_from_size_t(PLIC_BASE), phys_addr_from_size_t(PLIC_BASE),
-                    PLIC_SIZE, PTE_R | PTE_W);
-    PageTable_map(&pt, virt_addr_from_size_t(UART0_BASE), phys_addr_from_size_t(UART0_BASE),
-                    PAGE_SIZE, PTE_R | PTE_W);
+    // Mapping and probing share the prepared board resource snapshot.
+    PageTable_map(&pt, virt_addr_from_size_t(board_plic.base), phys_addr_from_size_t(board_plic.base),
+                    board_plic.size, PTE_R | PTE_W);
+    for (unsigned i = 0; i < board_device_count; ++i) {
+        const BoardResource *r = &board_resources[i];
+        PageTable_map(&pt, virt_addr_from_size_t(r->base), phys_addr_from_size_t(r->base),
+                      r->size, PTE_R | PTE_W);
+    }
     // map the trampoline for trap entry/exit to the highest virtual address in the kernel.
     PageTable_map(&pt, virt_addr_from_size_t(TRAMPOLINE), phys_addr_from_size_t((u64)trampoline), \
                     PAGE_SIZE, PTE_R | PTE_X );
@@ -510,4 +534,3 @@ void kvminithart()
   sfence_vma();
   reg_t satp = r_satp();
 }
-

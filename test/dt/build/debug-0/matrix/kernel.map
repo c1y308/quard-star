@@ -1,0 +1,1270 @@
+
+Merging object attributes
+
+
+There are no discarded input sections
+
+内存配置
+
+名称           来源             长度             属性
+ram              0x0000000080200000 0x0000000008000000 axrl!w
+*default*        0x0000000000000000 0xffffffffffffffff
+
+链结器命令稿和内存映射
+
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+LOAD /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+                0x0000000080200000                BASE_ADDRESS = 0x80200000
+                0x0000000080200000                skernel = ORIGIN (ram)
+
+.text           0x0000000080200000    0x14000
+ *(.text.entry)
+ .text.entry    0x0000000080200000        0xc /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+                0x0000000080200000                _start
+                0x0000000080201000                . = ALIGN (0x1000)
+ *fill*         0x000000008020000c      0xff4 
+                0x0000000080201000                trampoline = .
+ *(.text.trampoline)
+ .text.trampoline
+                0x0000000080201000       0xca /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+                0x0000000080201000                __alltraps
+                0x0000000080201068                __restore
+                0x0000000080202000                . = ALIGN (0x1000)
+ *fill*         0x00000000802010ca      0xf36 
+                0x0000000080202000                _strampoline = .
+ *(.text .text.*)
+ .text          0x0000000080202000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+ .text          0x0000000080202000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+ .text          0x0000000080202000       0x9e /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+                0x0000000080202000                kernel_trap_entry
+ .text          0x000000008020209e       0x6a /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+                0x000000008020209e                __switch
+ .text          0x0000000080202108      0x120 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+                0x0000000080202108                sbi_ecall
+                0x0000000080202190                sbi_console_putchar
+                0x00000000802021be                sbi_console_getchar
+                0x00000000802021f6                sbi_set_timer
+ .text          0x0000000080202228       0xda /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+                0x000000008020225e                os_main
+ .text          0x0000000080202302      0x140 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+                0x0000000080202302                uart_puts
+                0x00000000802023bc                printk
+                0x0000000080202414                panic
+ .text          0x0000000080202442      0x3dc /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+                0x0000000080202502                in_hard_interrupt
+                0x00000000802025ce                trap_from_kernel
+                0x000000008020262e                set_kernel_trap_entry
+                0x000000008020264e                set_user_trap_entry
+                0x000000008020266e                trap_handler
+                0x0000000080202784                trap_return
+ .text          0x000000008020281e      0x9fe /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+                0x0000000080202f94                __SYSCALL
+ .text          0x000000008020321c      0x43e /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+                0x000000008020321c                strlen
+                0x000000008020325c                strcmp
+                0x00000000802032ea                strncat
+                0x0000000080203368                memcpy
+                0x00000000802033c2                memset
+                0x0000000080203416                strnlen
+                0x0000000080203460                memcmp
+                0x00000000802034f8                memchr
+                0x0000000080203564                memmove
+                0x0000000080203608                strrchr
+ .text          0x000000008020365a      0x304 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+                0x000000008020365a                syscall
+                0x0000000080203692                sys_write
+                0x00000000802036c8                sys_open
+                0x00000000802036fe                sys_close
+                0x000000008020372c                sys_yield
+                0x000000008020374e                sys_gettime
+                0x0000000080203770                sys_read
+                0x00000000802037a8                getchar
+                0x00000000802037cc                sys_fork
+                0x00000000802037f0                sys_exec
+                0x000000008020381c                sys_waitpid
+                0x0000000080203840                sys_exit
+                0x0000000080203888                sys_thread_create
+                0x00000000802038c2                sys_gettid
+                0x00000000802038e6                sys_getpid
+                0x000000008020390a                sys_waittid
+                0x0000000080203938                sys_thread_exit
+ .text          0x000000008020395e       0xe6 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+                0x00000000802039b8                set_next_trigger
+                0x00000000802039de                timer_init
+                0x0000000080203a10                get_time_us
+ .text          0x0000000080203a44      0x196 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+                0x0000000080203a44                initStack
+                0x0000000080203a68                isEmpty
+                0x0000000080203a98                isFull
+                0x0000000080203acc                push
+                0x0000000080203b36                pop
+                0x0000000080203b92                top
+ .text          0x0000000080203bda     0x1118 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+                0x0000000080203c74                phys_addr_from_size_t
+                0x0000000080203c9a                phys_page_num_from_size_t
+                0x0000000080203cc0                size_t_from_phys_addr
+                0x0000000080203cda                size_t_from_phys_page_num
+                0x0000000080203cf4                phys_addr_from_phys_page_num
+                0x0000000080203d18                virt_addr_from_size_t
+                0x0000000080203d3e                virt_page_num_from_size_t
+                0x0000000080203d64                size_t_from_virt_addr
+                0x0000000080203d96                size_t_from_virt_page_num
+                0x0000000080203db0                floor_phys
+                0x0000000080203dd4                ceil_phys
+                0x0000000080203dfe                floor_virts
+                0x0000000080203e22                virt_page_num_from_virt_addr
+                0x0000000080203e46                PageTableEntry_new
+                0x0000000080203e78                PageTableEntry_empty
+                0x0000000080203e92                PageTableEntry_ppn
+                0x0000000080203ebc                PageTableEntry_flags
+                0x0000000080203edc                PageTableEntry_is_valid
+                0x0000000080203f0a                get_bytes_array
+                0x0000000080203f32                get_pte_array
+                0x0000000080203f5a                StackFrameAllocator_new
+                0x0000000080203f8c                StackFrameAllocator_init
+                0x0000000080203fbe                StackFrameAllocator_alloc
+                0x0000000080204048                StackFrameAllocator_dealloc
+                0x00000000802040ea                selftest_free_pages
+                0x0000000080204152                frame_alloctor_init
+                0x00000000802041b2                indexes
+                0x0000000080204244                find_pte_create
+                0x000000008020430e                kalloc
+                0x0000000080204388                kfree
+                0x00000000802043ae                find_pte
+                0x0000000080204458                PageTable_map
+                0x0000000080204546                PageTable_try_map
+                0x00000000802047ce                PageTable_unmap
+                0x0000000080204838                uvmcopy
+                0x000000008020491c                uvmunmap
+                0x00000000802049c6                freewalk
+                0x0000000080204a68                uvmfree
+                0x0000000080204ab6                proc_freepagetable
+                0x0000000080204b02                kvmmake
+                0x0000000080204c84                kvminit
+                0x0000000080204cc0                kvminithart
+ .text          0x0000000080204cf2     0x224a /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+                0x0000000080204e50                procinit
+                0x0000000080204f64                allocproc
+                0x0000000080205724                app_init
+                0x0000000080205778                current_thread
+                0x00000000802057b8                scheduler_is_started
+                0x00000000802057d8                current_proc
+                0x0000000080205802                get_current_trap_cx
+                0x000000008020581c                current_thread_user_token
+                0x000000008020583c                allocpid
+                0x000000008020591c                schedule
+                0x0000000080205b14                run_first_task
+                0x0000000080205be4                selftest_thread
+                0x0000000080205e3c                children_proc_clear
+                0x0000000080205f2c                freeproc
+                0x000000008020639e                __sys_fork
+                0x000000008020655c                exec
+                0x000000008020689e                thread_create
+                0x0000000080206a54                selftest_request_exit
+                0x0000000080206a7e                task_exit_if_requested
+                0x0000000080206b22                thread_exit
+                0x0000000080206cca                exit_current_and_run_next
+                0x0000000080206d1e                waittid
+                0x0000000080206df8                wait
+ .text          0x0000000080206f3c      0x640 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+                0x00000000802070aa                wait_queue_init
+                0x00000000802070ee                wait_queue_remove
+                0x000000008020739e                sleep_on
+                0x00000000802073be                sleep_on_interruptible
+                0x00000000802073e0                wait_queue_interrupt
+                0x00000000802074f2                wake_one
+                0x0000000080207536                wake_all
+ .text          0x000000008020757c       0xf4 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+                0x00000000802075f6                irq_save
+                0x0000000080207614                irq_restore
+                0x0000000080207636                irq_assert_current_clean
+                0x0000000080207648                irq_assert_hardirq_clean
+                0x000000008020765a                irq_assert_thread_clean
+ .text          0x0000000080207670      0x664 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+                0x0000000080207740                mutex_init
+                0x00000000802079bc                mutex_lock
+                0x00000000802079dc                mutex_lock_interruptible
+                0x00000000802079fe                mutex_unlock
+                0x0000000080207bda                mutex_assert_unheld
+ .text          0x0000000080207cd4       0x84 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+                0x0000000080207cf2                assertion_failure
+ .text          0x0000000080207d58      0x49c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+                0x0000000080207d58                _vsnprintf
+ .text          0x00000000802081f4       0xbe /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+                0x000000008020825a                printf
+ .text          0x00000000802082b2      0x67e /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+                0x000000008020841a                load_elf
+                0x0000000080208876                load_initproc
+ .text          0x0000000080208930     0x114e /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+                0x000000008020987e                selftest_disk_state
+                0x0000000080209992                selftest_disk_pending
+                0x00000000802099b0                selftest_disk_empty_irq
+                0x0000000080209a06                selftest_disk_queue
+                0x0000000080209a20                selftest_disk_mutex
+ .text          0x0000000080209a7e      0x796 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+                0x0000000080209a7e                board_console
+                0x0000000080209ada                board_probe_device
+                0x0000000080209fc8                board_prepare
+                0x000000008020a1d2                board_probe
+ .text          0x000000008020a214      0x846 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+                0x000000008020a298                device_register
+                0x000000008020a4a8                device_find
+                0x000000008020a54e                block_device_find
+                0x000000008020a608                device_initialize
+                0x000000008020a7b4                device_init
+                0x000000008020a87a                char_device_read
+                0x000000008020a8ec                char_device_write
+                0x000000008020a966                block_device_read
+                0x000000008020a9e0                block_device_write
+ .text          0x000000008020aa5a      0x570 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+                0x000000008020ab34                irq_init
+                0x000000008020ac0a                irq_register
+                0x000000008020acdc                irq_enable
+                0x000000008020ae8a                irq_handler
+                0x000000008020aec6                selftest_irq_drop_handler
+                0x000000008020af2e                selftest_irq_enabled
+                0x000000008020afa8                selftest_irq_claim
+ .text          0x000000008020afca      0x9ac /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+                0x000000008020b548                uart_rx_dropped
+                0x000000008020b758                uart0_getchar
+                0x000000008020b794                uart0_rx_dropped
+                0x000000008020b82a                selftest_uart_receive_at
+                0x000000008020b862                selftest_uart_queue_at
+                0x000000008020b88a                selftest_uart_buffered_at
+                0x000000008020b8da                selftest_uart_receive
+                0x000000008020b8fe                selftest_uart_queue
+                0x000000008020b918                selftest_uart_buffered
+ .text          0x000000008020b976      0x446 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+                0x000000008020b976                binit
+                0x000000008020bbee                bread
+                0x000000008020bc44                bwrite
+                0x000000008020bc68                brelse
+                0x000000008020bd06                bpin
+                0x000000008020bd32                bunpin
+                0x000000008020bd5e                selftest_cache_refs
+ .text          0x000000008020bdbc     0x17ce /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+                0x000000008020c11e                efs_inode
+                0x000000008020caf8                efs_mount
+                0x000000008020cc7c                efs_format
+                0x000000008020ce38                efs_read_at
+                0x000000008020cfae                efs_write_at
+                0x000000008020d1e2                efs_lookup
+                0x000000008020d2a6                efs_create
+                0x000000008020d400                efs_truncate
+ .text          0x000000008020d58a      0xd4e /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+                0x000000008020d5d2                fs_sync_init
+                0x000000008020d638                fs_lock
+                0x000000008020d710                fs_lock_interruptible
+                0x000000008020d7a6                fs_assert_locked
+                0x000000008020d876                fs_unlock
+                0x000000008020d956                fs_init
+                0x000000008020d9d6                fs_instance
+                0x000000008020d9f4                fs_fd_init
+                0x000000008020da64                fs_fd_clone_locked
+                0x000000008020dbb2                fs_fd_close_all_locked
+                0x000000008020dc0c                fs_fd_close_all
+                0x000000008020dc32                fs_close
+                0x000000008020de78                fs_open
+                0x000000008020deda                fs_fd_kind_locked
+                0x000000008020df40                fs_read_locked
+                0x000000008020dff4                fs_write_locked
+                0x000000008020e0a2                fs_read
+                0x000000008020e17e                fs_write
+                0x000000008020e25e                selftest_fs_mutex
+                0x000000008020e278                selftest_fs_open_refs
+ .text          0x000000008020e2d8     0x10b4 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+                0x000000008020e716                dt_load
+                0x000000008020e9d2                dt_tree
+                0x000000008020e9ec                dt_property
+                0x000000008020ea4e                dt_read_u32_array
+                0x000000008020eae4                dt_read_u32
+                0x000000008020eb3c                dt_string_at
+                0x000000008020ec70                dt_read_string
+                0x000000008020eca2                dt_read_bool
+                0x000000008020ecd2                dt_find_phandle
+                0x000000008020ed3c                dt_find_path
+                0x000000008020ee7a                dt_resolve_path
+                0x000000008020ef72                dt_available
+                0x000000008020f008                dt_get_reg
+                0x000000008020f25a                dt_get_irq
+ .text          0x000000008020f38c      0xc40 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+                0x000000008020f38c                platform_driver_register
+                0x000000008020f542                platform_match
+                0x000000008020fc36                platform_prepare
+                0x000000008020fe18                platform_probe_all
+                0x000000008020ff34                platform_device_count
+                0x000000008020ff50                platform_device_at
+                0x000000008020ff96                platform_plic
+                0x000000008020ffb0                platform_error_node
+ .text          0x000000008020ffcc       0xa0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+                0x000000008021001c                initcall_run_drivers
+                0x0000000080210044                initcall_run_probes
+ .text          0x000000008021006c      0xc6c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+                0x0000000080210156                fdt_ro_probe_
+                0x000000008021030a                fdt_header_size_
+                0x0000000080210374                fdt_header_size
+                0x00000000802103ae                fdt_check_header
+                0x00000000802105c0                fdt_offset_ptr
+                0x00000000802106e2                fdt_next_tag
+                0x0000000080210914                fdt_check_node_offset_
+                0x0000000080210966                fdt_check_prop_offset_
+                0x00000000802109b8                fdt_next_node
+                0x0000000080210b00                fdt_first_subnode
+                0x0000000080210b56                fdt_next_subnode
+                0x0000000080210bb6                fdt_find_string_
+                0x0000000080210c3e                fdt_move
+ .text          0x0000000080210cd8     0x1e90 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+                0x0000000080210f26                fdt_get_string
+                0x000000008021118a                fdt_string
+                0x0000000080211228                fdt_find_max_phandle
+                0x00000000802112c4                fdt_generate_phandle
+                0x00000000802113c2                fdt_get_mem_rsv
+                0x000000008021145a                fdt_num_mem_rsv
+                0x0000000080211532                fdt_subnode_offset_namelen
+                0x00000000802115ee                fdt_subnode_offset
+                0x0000000080211632                fdt_path_offset_namelen
+                0x00000000802117c2                fdt_path_offset
+                0x00000000802117f8                fdt_get_name
+                0x00000000802118ec                fdt_first_property_offset
+                0x000000008021193c                fdt_next_property_offset
+                0x0000000080211a18                fdt_get_property_by_offset
+                0x0000000080211b5a                fdt_get_property_namelen
+                0x0000000080211bd0                fdt_get_property
+                0x0000000080211c1a                fdt_getprop_namelen
+                0x0000000080211cbc                fdt_getprop_by_offset
+                0x0000000080211dc6                fdt_getprop
+                0x0000000080211e10                fdt_get_phandle
+                0x0000000080211e9e                fdt_get_alias_namelen
+                0x0000000080211efc                fdt_get_alias
+                0x0000000080211f32                fdt_get_path
+                0x000000008021212c                fdt_supernode_atdepth_offset
+                0x0000000080212258                fdt_node_depth
+                0x00000000802122c0                fdt_parent_offset
+                0x000000008021231e                fdt_node_offset_by_prop_value
+                0x00000000802123f6                fdt_node_offset_by_phandle
+                0x00000000802124ac                fdt_stringlist_contains
+                0x0000000080212556                fdt_stringlist_count
+                0x0000000080212618                fdt_stringlist_search
+                0x000000008021271a                fdt_stringlist_get
+                0x000000008021282e                fdt_node_check_compatible
+                0x0000000080212898                fdt_node_offset_by_compatible
+                0x000000008021295e                fdt_check_full
+ .text          0x0000000080212b68       0x7c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+                0x0000000080212b68                fdt_strerror
+ .text          0x0000000080212be4      0x46a /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+                0x0000000080212c2c                selftest_timer_irq
+                0x0000000080212c76                selftest_before_wfi
+                0x0000000080212cba                test_process
+                0x0000000080212dd6                test_reap
+                0x0000000080212f6c                selftest_boot
+ .text          0x000000008021304e      0x5fc /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+                0x00000000802130a4                suite_early
+                0x000000008021327c                suite_main
+                0x0000000080214000                . = ALIGN (0x1000)
+ *fill*         0x000000008021364a      0x9b6 
+                0x0000000080214000                PROVIDE (etext = .)
+
+.rodata         0x0000000080214000     0x2000
+                0x0000000080214000                . = ALIGN (0x8)
+                0x0000000080214000                __driver_init_start = .
+ *(.initcall.driver)
+ .initcall.driver
+                0x0000000080214000        0x8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .initcall.driver
+                0x0000000080214008        0x8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .initcall.driver
+                0x0000000080214010        0x8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+                0x0000000080214018                __driver_init_end = .
+                0x0000000080214018                __probe_init_start = .
+ *(.initcall.probe)
+ .initcall.probe
+                0x0000000080214018        0x8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+                0x0000000080214020                __probe_init_end = .
+ *(.rodata .rodata.*)
+ .rodata        0x0000000080214020       0x85 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ *fill*         0x00000000802140a5        0x3 
+ .rodata        0x00000000802140a8       0x32 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ *fill*         0x00000000802140da        0x6 
+ .rodata        0x00000000802140e0      0x11a /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ *fill*         0x00000000802141fa        0x6 
+ .rodata        0x0000000080214200        0x8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .rodata        0x0000000080214208       0x38 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .rodata        0x0000000080214240       0x87 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ *fill*         0x00000000802142c7        0x1 
+ .rodata        0x00000000802142c8      0x4a8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .rodata        0x0000000080214770      0x1b5 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ *fill*         0x0000000080214925        0x3 
+ .rodata        0x0000000080214928      0x1da /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ *fill*         0x0000000080214b02        0x6 
+ .rodata        0x0000000080214b08       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ *fill*         0x0000000080214b7c        0x4 
+ .rodata        0x0000000080214b80        0x8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .rodata        0x0000000080214b88       0x69 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ *fill*         0x0000000080214bf1        0x7 
+ .rodata        0x0000000080214bf8      0x2c0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+                0x0000000080214dd8                virtio_block_driver
+ .rodata        0x0000000080214eb8      0x256 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ *fill*         0x000000008021510e        0x2 
+ .rodata        0x0000000080215110       0x5c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ *fill*         0x000000008021516c        0x4 
+ .rodata        0x0000000080215170       0xd8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .rodata        0x0000000080215248      0x208 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+                0x0000000080215368                uart_driver
+ .rodata        0x0000000080215450       0x5f /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ *fill*         0x00000000802154af        0x1 
+ .rodata        0x00000000802154b0      0x14c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ *fill*         0x00000000802155fc        0x4 
+ .rodata        0x0000000080215600       0xe8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .rodata        0x00000000802156e8       0x7c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ *fill*         0x0000000080215764        0x4 
+ .rodata        0x0000000080215768       0x33 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ *fill*         0x000000008021579b        0x5 
+ .rodata        0x00000000802157a0      0x1d0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .rodata        0x0000000080215970      0x1f7 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ *fill*         0x0000000080215b67        0x1 
+ .rodata        0x0000000080215b68      0x3e0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+                0x0000000080216000                . = ALIGN (0x1000)
+ *fill*         0x0000000080215f48       0xb8 
+
+.rela.dyn       0x0000000080216000        0x0
+ .rela.text     0x0000000080216000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+
+.data           0x0000000080216000     0x1000
+ *(.sdata .sdata.*)
+ .sdata         0x0000000080216000        0x4 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .sdata         0x0000000080216004        0x8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+                0x0000000080216004                test_alloc_fail_after
+                0x0000000080216008                test_map_fail_after
+ *(.data .data.*)
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ .data          0x000000008021600c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ *fill*         0x000000008021600c        0x4 
+ .data          0x0000000080216010       0x2c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .data          0x000000008021603c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .data          0x000000008021603c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .data          0x000000008021603c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .data          0x000000008021603c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .data          0x000000008021603c        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ *fill*         0x000000008021603c        0x4 
+ .data          0x0000000080216040       0x98 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .data          0x00000000802160d8        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ .data          0x00000000802160d8        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+                0x0000000080217000                . = ALIGN (0x1000)
+ *fill*         0x00000000802160d8      0xf28 
+                [!provide]                        PROVIDE (_data_end = .)
+
+.bss            0x0000000080217000    0x63000
+ *(.sbss .sbss.*)
+ .sbss          0x0000000080217000       0x10 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+                0x0000000080217000                kernel_pagetable
+                0x0000000080217008                kernel_satp
+ .sbss          0x0000000080217010        0x4 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+                0x0000000080217010                board_device_count
+ *fill*         0x0000000080217014        0x4 
+ .sbss          0x0000000080217018       0x80 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+                0x0000000080217018                test_device_fail_name
+                0x0000000080217020                test_irq_complete_action
+                0x0000000080217028                test_disk_status_error
+                0x0000000080217029                test_disk_invalid_id
+                0x0000000080217030                test_tick_action
+                0x0000000080217038                test_idle_action
+                0x0000000080217040                test_assert_action
+                0x0000000080217048                test_irq_count
+                0x000000008021704c                test_idle_count
+                0x0000000080217050                test_fs_chunk_action
+                0x0000000080217058                test_exec_precommit_action
+                0x0000000080217060                test_exec_read_action
+                0x0000000080217068                test_exec_stack_action
+                0x0000000080217070                test_wait_before_sleep_action
+                0x0000000080217078                test_reparent_action
+                0x0000000080217080                test_alloc_failure_count
+                0x0000000080217084                test_map_failure_count
+                0x0000000080217088                test_disk_submit_action
+                0x0000000080217090                test_disk_boot_wait_action
+ *(.bss .bss.*)
+ .bss           0x0000000080217098        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+ .bss.stack     0x0000000080217098    0x10000 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+                0x0000000080217098                boot_stack_lower_bound
+                0x0000000080227098                boot_stack_top
+ .bss           0x0000000080227098        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+ .bss           0x0000000080227098        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+ .bss           0x0000000080227098        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+ .bss           0x0000000080227098        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .bss           0x0000000080227098        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .bss           0x0000000080227098      0x3e8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .bss           0x0000000080227480        0x4 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .bss           0x0000000080227484        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .bss           0x0000000080227484        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .bss           0x0000000080227484        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .bss           0x0000000080227484        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .bss           0x0000000080227484        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ *fill*         0x0000000080227484        0x4 
+ .bss           0x0000000080227488    0x13898 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+                0x0000000080227488                FrameAllocatorImpl
+ *fill*         0x000000008023ad20      0x2e0 
+ .bss           0x000000008023b000     0x4208 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .bss           0x000000008023f208        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .bss           0x000000008023f208        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .bss           0x000000008023f208        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .bss           0x000000008023f208        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .bss           0x000000008023f208        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .bss           0x000000008023f208      0x3e8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .bss           0x000000008023f5f0        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ *fill*         0x000000008023f5f0      0xa10 
+ .bss           0x0000000080240000     0x3000 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .bss           0x0000000080243000      0x6a0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+                0x0000000080243000                board_plic
+                0x0000000080243018                board_resources
+                0x0000000080243318                board_devices
+ .bss           0x00000000802436a0       0x84 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ *fill*         0x0000000080243724        0x4 
+ .bss           0x0000000080243728      0x7f1 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ *fill*         0x0000000080243f19        0x7 
+ .bss           0x0000000080243f20      0x260 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .bss           0x0000000080244180     0x41e0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+                0x0000000080244180                bcache
+ .bss           0x0000000080248360        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ .bss           0x0000000080248360      0x568 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .bss           0x00000000802488c8    0x30038 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .bss           0x0000000080278900      0x4e9 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .bss           0x0000000080278de9        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .bss           0x0000000080278de9        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .bss           0x0000000080278de9        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ .bss           0x0000000080278de9        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .bss           0x0000000080278de9        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ *fill*         0x0000000080278de9        0x7 
+ .bss           0x0000000080278df0      0x400 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+ *(COMMON)
+                0x000000008027a000                . = ALIGN (0x1000)
+ *fill*         0x00000000802791f0      0xe10 
+                0x000000008027a000                PROVIDE (kernelend = .)
+OUTPUT(/home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel.elf elf64-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x78
+ .riscv.attributes
+                0x0000000000000000       0x72 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+ .riscv.attributes
+                0x0000000000000072       0x76 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+ .riscv.attributes
+                0x00000000000000e8       0x76 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+ .riscv.attributes
+                0x000000000000015e       0x72 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+ .riscv.attributes
+                0x00000000000001d0       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .riscv.attributes
+                0x0000000000000244       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .riscv.attributes
+                0x00000000000002bc       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .riscv.attributes
+                0x0000000000000330       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .riscv.attributes
+                0x00000000000003a8       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .riscv.attributes
+                0x000000000000041c       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .riscv.attributes
+                0x0000000000000490       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .riscv.attributes
+                0x0000000000000504       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .riscv.attributes
+                0x000000000000057c       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .riscv.attributes
+                0x00000000000005f0       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .riscv.attributes
+                0x0000000000000668       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .riscv.attributes
+                0x00000000000006e0       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .riscv.attributes
+                0x0000000000000758       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .riscv.attributes
+                0x00000000000007d0       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .riscv.attributes
+                0x0000000000000848       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .riscv.attributes
+                0x00000000000008bc       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .riscv.attributes
+                0x0000000000000930       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .riscv.attributes
+                0x00000000000009a4       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .riscv.attributes
+                0x0000000000000a18       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .riscv.attributes
+                0x0000000000000a90       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .riscv.attributes
+                0x0000000000000b04       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ .riscv.attributes
+                0x0000000000000b7c       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .riscv.attributes
+                0x0000000000000bf4       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .riscv.attributes
+                0x0000000000000c6c       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ .riscv.attributes
+                0x0000000000000ce0       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ .riscv.attributes
+                0x0000000000000d54       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .riscv.attributes
+                0x0000000000000dcc       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .riscv.attributes
+                0x0000000000000e40       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .riscv.attributes
+                0x0000000000000eb4       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .riscv.attributes
+                0x0000000000000f28       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .riscv.attributes
+                0x0000000000000f9c       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ .riscv.attributes
+                0x0000000000001010       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .riscv.attributes
+                0x0000000000001084       0x78 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ .riscv.attributes
+                0x00000000000010fc       0x74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+
+.comment        0x0000000000000000       0x19
+ .comment       0x0000000000000000       0x19 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+                                         0x1a (松开之前的大小)
+ .comment       0x0000000000000019        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+                                         0x1a (松开之前的大小)
+
+.note.GNU-stack
+                0x0000000000000000        0x0
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+
+.debug_line     0x0000000000000000    0x12453
+ .debug_line    0x0000000000000000       0x52 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+ .debug_line    0x0000000000000052      0x238 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+ .debug_line    0x000000000000028a      0x1f6 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+ .debug_line    0x0000000000000480       0x72 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+ .debug_line    0x00000000000004f2      0x10c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .debug_line    0x00000000000005fe      0x161 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .debug_line    0x000000000000075f      0x142 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .debug_line    0x00000000000008a1      0x3d6 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .debug_line    0x0000000000000c77      0xaa6 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .debug_line    0x000000000000171d      0x59f /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .debug_line    0x0000000000001cbc      0x2b1 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .debug_line    0x0000000000001f6d      0x139 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .debug_line    0x00000000000020a6      0x19b /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .debug_line    0x0000000000002241     0x10e9 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .debug_line    0x000000000000332a     0x21f6 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .debug_line    0x0000000000005520      0x5f4 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .debug_line    0x0000000000005b14      0x161 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .debug_line    0x0000000000005c75      0x519 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .debug_line    0x000000000000618e       0xac /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .debug_line    0x000000000000623a      0x50c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .debug_line    0x0000000000006746       0xc6 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .debug_line    0x000000000000680c      0x8ce /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .debug_line    0x00000000000070da      0xfd8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .debug_line    0x00000000000080b2      0x81e /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .debug_line    0x00000000000088d0      0xb5a /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ .debug_line    0x000000000000942a      0x5bd /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .debug_line    0x00000000000099e7      0xa4d /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .debug_line    0x000000000000a434      0x427 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ .debug_line    0x000000000000a85b     0x17d5 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ .debug_line    0x000000000000c030      0xd4c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .debug_line    0x000000000000cd7c     0x1420 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .debug_line    0x000000000000e19c      0xf74 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .debug_line    0x000000000000f110       0xdb /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .debug_line    0x000000000000f1eb      0xcc3 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .debug_line    0x000000000000feae     0x1bdc /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ .debug_line    0x0000000000011a8a       0xa2 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .debug_line    0x0000000000011b2c      0x41b /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ .debug_line    0x0000000000011f47      0x50c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+
+.debug_line_str
+                0x0000000000000000      0x43f
+ .debug_line_str
+                0x0000000000000000      0x43f /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+                                         0x32 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+                                         0x37 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+                                         0x37 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+                                         0x33 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+                                         0x86 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+                                         0xff (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+                                         0xed (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+                                        0x135 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+                                        0x138 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+                                         0x89 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+                                         0x88 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+                                         0x93 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+                                         0x96 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+                                        0x10b (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+                                        0x13c (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+                                         0xf2 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+                                         0xd6 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+                                         0xee (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+                                         0xc3 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+                                         0xe5 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+                                         0xf1 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+                                        0x106 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+                                        0x16d (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+                                         0xbe (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+                                         0xfb (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+                                         0xfa (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+                                        0x10d (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+                                         0x9c (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+                                         0x8a (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+                                        0x109 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+                                         0xa1 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+                                         0xa8 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+                                         0x92 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+                                         0xc0 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+                                         0xd2 (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+                                         0x8f (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+                                        0x14d (松开之前的大小)
+ .debug_line_str
+                0x000000000000043f        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+                                        0x152 (松开之前的大小)
+
+.debug_info     0x0000000000000000    0x141af
+ .debug_info    0x0000000000000000       0x28 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+ .debug_info    0x0000000000000028       0x29 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+ .debug_info    0x0000000000000051       0x29 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+ .debug_info    0x000000000000007a       0x28 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+ .debug_info    0x00000000000000a2      0x2bd /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .debug_info    0x000000000000035f      0x1d7 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .debug_info    0x0000000000000536      0x202 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .debug_info    0x0000000000000738      0xa2f /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .debug_info    0x0000000000001167      0xf33 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .debug_info    0x000000000000209a      0x42b /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .debug_info    0x00000000000024c5      0x49d /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .debug_info    0x0000000000002962      0x1ab /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .debug_info    0x0000000000002b0d      0x226 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .debug_info    0x0000000000002d33     0x139b /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .debug_info    0x00000000000040ce     0x1b0c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .debug_info    0x0000000000005bda      0x87a /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .debug_info    0x0000000000006454      0x614 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .debug_info    0x0000000000006a68      0x7bf /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .debug_info    0x0000000000007227      0x13a /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .debug_info    0x0000000000007361      0x23e /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .debug_info    0x000000000000759f      0x1eb /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .debug_info    0x000000000000778a      0xae1 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .debug_info    0x000000000000826b     0x14de /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .debug_info    0x0000000000009749      0xd1d /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .debug_info    0x000000000000a466      0x910 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ .debug_info    0x000000000000ad76      0x4e9 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .debug_info    0x000000000000b25f     0x11d9 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .debug_info    0x000000000000c438      0x6d4 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ .debug_info    0x000000000000cb0c      0xf76 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ .debug_info    0x000000000000da82     0x14e2 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .debug_info    0x000000000000ef64      0xc03 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .debug_info    0x000000000000fb67      0xe07 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .debug_info    0x000000000001096e      0x15f /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .debug_info    0x0000000000010acd      0x7dd /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .debug_info    0x00000000000112aa     0x1973 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ .debug_info    0x0000000000012c1d      0x121 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .debug_info    0x0000000000012d3e      0x978 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ .debug_info    0x00000000000136b6      0xaf9 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+
+.debug_abbrev   0x0000000000000000     0x4564
+ .debug_abbrev  0x0000000000000000       0x14 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+ .debug_abbrev  0x0000000000000014       0x14 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+ .debug_abbrev  0x0000000000000028       0x14 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+ .debug_abbrev  0x000000000000003c       0x14 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+ .debug_abbrev  0x0000000000000050      0x11a /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .debug_abbrev  0x000000000000016a      0x143 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .debug_abbrev  0x00000000000002ad      0x144 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .debug_abbrev  0x00000000000003f1      0x287 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .debug_abbrev  0x0000000000000678      0x23f /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .debug_abbrev  0x00000000000008b7      0x102 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .debug_abbrev  0x00000000000009b9      0x173 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .debug_abbrev  0x0000000000000b2c      0x12d /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .debug_abbrev  0x0000000000000c59      0x149 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .debug_abbrev  0x0000000000000da2      0x3d4 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .debug_abbrev  0x0000000000001176      0x45f /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .debug_abbrev  0x00000000000015d5      0x236 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .debug_abbrev  0x000000000000180b      0x1d5 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .debug_abbrev  0x00000000000019e0      0x214 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .debug_abbrev  0x0000000000001bf4       0xd3 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .debug_abbrev  0x0000000000001cc7       0xc1 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .debug_abbrev  0x0000000000001d88      0x117 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .debug_abbrev  0x0000000000001e9f      0x22b /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .debug_abbrev  0x00000000000020ca      0x3c6 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .debug_abbrev  0x0000000000002490      0x29e /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .debug_abbrev  0x000000000000272e      0x28f /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ .debug_abbrev  0x00000000000029bd      0x232 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .debug_abbrev  0x0000000000002bef      0x2f7 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .debug_abbrev  0x0000000000002ee6      0x25b /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ .debug_abbrev  0x0000000000003141      0x218 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ .debug_abbrev  0x0000000000003359      0x2c7 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .debug_abbrev  0x0000000000003620      0x231 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .debug_abbrev  0x0000000000003851      0x231 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .debug_abbrev  0x0000000000003a82       0xe8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .debug_abbrev  0x0000000000003b6a      0x20c /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .debug_abbrev  0x0000000000003d76      0x291 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ .debug_abbrev  0x0000000000004007       0xcb /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .debug_abbrev  0x00000000000040d2      0x272 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ .debug_abbrev  0x0000000000004344      0x220 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+
+.debug_aranges  0x0000000000000000      0x720
+ .debug_aranges
+                0x0000000000000000       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+ .debug_aranges
+                0x0000000000000030       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+ .debug_aranges
+                0x0000000000000060       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+ .debug_aranges
+                0x0000000000000090       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+ .debug_aranges
+                0x00000000000000c0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .debug_aranges
+                0x00000000000000f0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .debug_aranges
+                0x0000000000000120       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .debug_aranges
+                0x0000000000000150       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .debug_aranges
+                0x0000000000000180       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .debug_aranges
+                0x00000000000001b0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .debug_aranges
+                0x00000000000001e0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .debug_aranges
+                0x0000000000000210       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .debug_aranges
+                0x0000000000000240       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .debug_aranges
+                0x0000000000000270       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .debug_aranges
+                0x00000000000002a0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .debug_aranges
+                0x00000000000002d0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .debug_aranges
+                0x0000000000000300       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .debug_aranges
+                0x0000000000000330       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .debug_aranges
+                0x0000000000000360       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .debug_aranges
+                0x0000000000000390       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .debug_aranges
+                0x00000000000003c0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .debug_aranges
+                0x00000000000003f0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .debug_aranges
+                0x0000000000000420       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .debug_aranges
+                0x0000000000000450       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .debug_aranges
+                0x0000000000000480       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ .debug_aranges
+                0x00000000000004b0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .debug_aranges
+                0x00000000000004e0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .debug_aranges
+                0x0000000000000510       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ .debug_aranges
+                0x0000000000000540       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ .debug_aranges
+                0x0000000000000570       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .debug_aranges
+                0x00000000000005a0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .debug_aranges
+                0x00000000000005d0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .debug_aranges
+                0x0000000000000600       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .debug_aranges
+                0x0000000000000630       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .debug_aranges
+                0x0000000000000660       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ .debug_aranges
+                0x0000000000000690       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .debug_aranges
+                0x00000000000006c0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ .debug_aranges
+                0x00000000000006f0       0x30 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+
+.debug_str      0x0000000000000000     0x2bc2
+ .debug_str     0x0000000000000000     0x2bc2 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/entry.o
+                                         0x3e (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kerneltrap.o
+                                         0x43 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/kernel_irq.o
+                                         0x43 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/switch.o
+                                         0x3f (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+                                        0x2f2 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+                                        0x1ee (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+                                        0x187 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+                                        0x55d (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+                                        0x6d7 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+                                        0x180 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+                                        0x24b (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+                                        0x16e (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+                                        0x155 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+                                        0x73d (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+                                        0xb0f (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+                                        0x452 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+                                        0x3ac (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+                                        0x44c (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+                                        0x155 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+                                        0x16b (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+                                        0x192 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+                                        0x5d4 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+                                        0x9ff (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+                                        0x74d (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+                                        0x468 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+                                        0x2f9 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+                                        0x8c5 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+                                        0x35a (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+                                        0x3d5 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+                                        0x8a4 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+                                        0x436 (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+                                        0x5fd (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+                                        0x17e (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+                                        0x3ec (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+                                        0x82b (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+                                        0x14f (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+                                        0x60b (松开之前的大小)
+ .debug_str     0x0000000000002bc2        0x0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+                                        0x608 (松开之前的大小)
+
+.debug_frame    0x0000000000000000     0x5858
+ .debug_frame   0x0000000000000000       0xd0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/sbi.o
+ .debug_frame   0x00000000000000d0       0x98 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/main.o
+ .debug_frame   0x0000000000000168       0xc8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printk.o
+ .debug_frame   0x0000000000000230      0x290 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/trap.o
+ .debug_frame   0x00000000000004c0      0x1a8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .debug_frame   0x0000000000000668      0x1f0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/string.o
+ .debug_frame   0x0000000000000858      0x360 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/app.o
+ .debug_frame   0x0000000000000bb8      0x130 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/timer.o
+ .debug_frame   0x0000000000000ce8      0x130 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/stack.o
+ .debug_frame   0x0000000000000e18      0x8f8 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .debug_frame   0x0000000000001710      0x850 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .debug_frame   0x0000000000001f60      0x310 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/waitqueue.o
+ .debug_frame   0x0000000000002270      0x1c0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irqstate.o
+ .debug_frame   0x0000000000002430      0x1f0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/mutex.o
+ .debug_frame   0x0000000000002620       0x68 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/assert.o
+ .debug_frame   0x0000000000002688       0x48 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/vsprintf.o
+ .debug_frame   0x00000000000026d0       0x70 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/printf.o
+ .debug_frame   0x0000000000002740      0x108 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .debug_frame   0x0000000000002848      0x408 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .debug_frame   0x0000000000002c50      0x178 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/board.o
+ .debug_frame   0x0000000000002dc8      0x2b0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/device.o
+ .debug_frame   0x0000000000003078      0x280 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/irq.o
+ .debug_frame   0x00000000000032f8      0x410 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/uart.o
+ .debug_frame   0x0000000000003708      0x1c0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/bio.o
+ .debug_frame   0x00000000000038c8      0x538 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/easyfs.o
+ .debug_frame   0x0000000000003e00      0x500 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fs.o
+ .debug_frame   0x0000000000004300      0x360 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .debug_frame   0x0000000000004660      0x1f0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/platform.o
+ .debug_frame   0x0000000000004850       0xa0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/initcall.o
+ .debug_frame   0x00000000000048f0      0x3f0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt.o
+ .debug_frame   0x0000000000004ce0      0x918 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o
+ .debug_frame   0x00000000000055f8       0x40 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_strerror.o
+ .debug_frame   0x0000000000005638      0x180 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/selftest.o
+ .debug_frame   0x00000000000057b8       0xa0 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/suite.o
+
+.debug_rnglists
+                0x0000000000000000       0xf9
+ .debug_rnglists
+                0x0000000000000000       0x22 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/syscall.o
+ .debug_rnglists
+                0x0000000000000022       0x22 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/address.o
+ .debug_rnglists
+                0x0000000000000044       0x17 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/task.o
+ .debug_rnglists
+                0x000000000000005b       0x22 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/loader.o
+ .debug_rnglists
+                0x000000000000007d       0x17 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/virtio_disk.o
+ .debug_rnglists
+                0x0000000000000094       0x43 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/dt.o
+ .debug_rnglists
+                0x00000000000000d7       0x22 /home/c1y308/quard-star/quard-star/test/dt/build/debug-0/matrix/fdt_ro.o

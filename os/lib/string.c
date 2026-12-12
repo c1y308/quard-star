@@ -58,3 +58,9 @@ void* memset(void *dest, int ch, size_t count)
     }
     return dest;
 }
+/* Freestanding read-only libfdt support. */
+size_t strnlen(const char *s, size_t n) { size_t i=0; while(i<n && s[i]) ++i; return i; }
+int memcmp(const void *a, const void *b, size_t n) { const unsigned char *x=a,*y=b; for(size_t i=0;i<n;++i) if(x[i]!=y[i]) return x[i]<y[i]?-1:1; return 0; }
+void *memchr(const void *s,int c,size_t n) { const unsigned char *p=s; for(size_t i=0;i<n;++i) if(p[i]==(unsigned char)c) return (void *)(p+i); return 0; }
+void *memmove(void *d,const void *s,size_t n) { unsigned char *to=d; const unsigned char *from=s; if((uintptr_t)to<(uintptr_t)from) { for(size_t i=0;i<n;++i) to[i]=from[i]; } else { while(n) { --n; to[n]=from[n]; } } return d; }
+char *strrchr(const char *s,int c) { const char *last=0; do { if(*s==(char)c) last=s; } while(*s++); return (char *)last; }

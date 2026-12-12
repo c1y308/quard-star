@@ -17,7 +17,7 @@
 #   monitor 已移到终端 stdio, 不再抢占 VNC 控制台; 3 个串口 vc 即 console0~2,
 #   VNC 默认视图 = console0 = UART0, 连上即可看主输出, 无需切换
 #   Ctrl-Alt-1 -> UART0 (普通世界 OpenSBI+timeros / 测试固件)   ← 主要输出 & 默认
-#   Ctrl-Alt-2 -> UART1 (备用)
+#   Ctrl-Alt-2 -> UART1 (独立字符设备通道)
 #   Ctrl-Alt-3 -> UART2 (可信域当前固件的输出)
 #   (运行本脚本的终端即 QEMU monitor, 输入 quit 退出)
 #   (若 VNC 客户端拦截了 Ctrl-Alt, 用其"发送按键"功能, 或改用无图形脚本)
@@ -45,7 +45,7 @@ echo "[run-vnc] QEMU monitor 在运行脚本的终端；输入 quit 或按 Ctrl-
 $SHELL_FOLDER/output/qemu/bin/qemu-system-riscv64 \
 -M quard-star \
 -m 1G \
--smp 8 \
+-smp 1 \
 -bios none \
 -drive if=pflash,bus=0,unit=0,format=raw,file=$FW_IMAGE \
 -drive file=$SHELL_FOLDER/output/disk/fs.img,if=none,format=raw,id=x0 \
