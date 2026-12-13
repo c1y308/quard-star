@@ -69,6 +69,7 @@ void trap_handler()
             break;
         case 9:
             dispatch_interrupt(cause_code);
+            schedule_if_requested();
             break;
         default:
             printk("undefined interrupt scause:%lx\n", scause);
@@ -80,6 +81,7 @@ void trap_handler()
             /* exec 会覆写 sepc，必须先跳过 4 字节的 ecall 指令。 */
             cx->sepc += 4;
             uint64_t result = __SYSCALL(cx->a7, cx->a0, cx->a1, cx->a2);
+            schedule_if_requested();
             /* 调度可能切换当前进程，返回值写入当前 trap 上下文。 */
             cx = (TrapContext*)get_current_trap_cx();
             cx->a0 = result;

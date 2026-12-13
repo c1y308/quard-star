@@ -2,6 +2,11 @@
 #include <timeros/task.h>
 static ProcessControlBlock processes[MAX_TASKS];
 static TaskControlBlock tasks[MAX_THREADS];
+static struct list_head ready_lists[MAX_PRIORITIES];
+/* Points at the last selected node, or the list sentinel before first use. */
+static struct list_head *ready_cursor[MAX_PRIORITIES];
+static u32 ready_bitmap;
+static bool need_resched;
 static int current_slot = -1;
 static int nextpid;
 static TaskContext boot_context;
@@ -27,6 +32,65 @@ extern PageTable kernel_pagetable;
 extern u64 kernel_satp;
 extern char trampoline[];
 
+static u32 priority_mask(unsigned priority)
+{
+    assert(priority < MAX_PRIORITIES);
+    return (u32)1U << priority;
+}
+
+static void ready_enqueue(TaskControlBlock *t)
+{
+    assert(!intr_get() && t && t->priority < MAX_PRIORITIES);
+    assert((t->task_state == Ready || t->task_state == Running) &&
+           !list_linked(&t->ready_node));
+    struct list_head *head = &ready_lists[t->priority];
+    bool was_empty = list_empty(head);
+    list_add_tail(&t->ready_node, head);
+    ready_bitmap |= priority_mask(t->priority);
+    if (was_empty) ready_cursor[t->priority] = head;
+
+    TaskControlBlock *current = current_thread();
+    if (!current || t->priority > current->priority) need_resched = true;
+}
+
+static void ready_dequeue(TaskControlBlock *t)
+{
+    assert(!intr_get() && t && t->priority < MAX_PRIORITIES);
+    assert(list_linked(&t->ready_node));
+    unsigned priority = t->priority;
+    struct list_head *head = &ready_lists[priority];
+    assert(t->ready_node.next->prev == &t->ready_node &&
+           t->ready_node.prev->next == &t->ready_node);
+    if (ready_cursor[priority] == &t->ready_node)
+        ready_cursor[priority] = t->ready_node.prev;
+    list_del_init(&t->ready_node);
+    if (list_empty(head)) {
+        ready_bitmap &= ~priority_mask(priority);
+        ready_cursor[priority] = head;
+    }
+}
+
+static int highest_ready_priority(void)
+{
+    if (!ready_bitmap) return -1;
+    for (int priority = MAX_PRIORITIES - 1; priority >= 0; --priority)
+        if (ready_bitmap & priority_mask((unsigned)priority)) return priority;
+    return -1;
+}
+
+static TaskControlBlock *next_ready_task(unsigned priority)
+{
+    struct list_head *head = &ready_lists[priority];
+    assert(!list_empty(head));
+    struct list_head *cursor = ready_cursor[priority];
+    assert(cursor == head || list_linked(cursor));
+    struct list_head *node = cursor->next;
+    if (node == head) node = head->next;
+    TaskControlBlock *t = list_entry(node, TaskControlBlock, ready_node);
+    ready_cursor[priority] = node;
+    return t;
+}
+
 static TaskContext tcx_init(u64 kstack_top)
 {
     TaskContext cx;
@@ -40,6 +104,13 @@ void procinit(void)
 {
     memset(processes, 0, sizeof(processes));
     memset(tasks, 0, sizeof(tasks));
+    for (unsigned i = 0; i < MAX_THREADS; ++i) list_init(&tasks[i].ready_node);
+    ready_bitmap = 0;
+    need_resched = false;
+    for (unsigned priority = 0; priority < MAX_PRIORITIES; ++priority) {
+        list_init(&ready_lists[priority]);
+        ready_cursor[priority] = &ready_lists[priority];
+    }
     current_slot = -1;
     nextpid = 0;
     scheduler_started = false;
@@ -92,8 +163,10 @@ static int user_executable(ProcessControlBlock *p, u64 va)
     return pte && (pte->bits & (PTE_U | PTE_X)) == (PTE_U | PTE_X);
 }
 
-static TaskControlBlock *make_thread(ProcessControlBlock *p, u64 entry, u64 arg, u64 return_stub)
+static TaskControlBlock *make_thread(ProcessControlBlock *p, u64 entry, u64 arg,
+                                     u64 return_stub, unsigned priority)
 {
+    if (priority >= MAX_PRIORITIES) return 0;
     // 分配 TID 和 TCB
     int tid = alloc_tid(p);
     if (tid < 0) return 0;
@@ -106,12 +179,15 @@ static TaskControlBlock *make_thread(ProcessControlBlock *p, u64 entry, u64 arg,
     irq_assert_thread_clean(t);
     memset(t, 0, sizeof(*t));
     t->tid = tid;
+    t->priority = priority;
+    list_init(&t->ready_node);
     t->process = p;
 
     t->trap_cx_va = THREAD_TRAPFRAME(tid);
     if (p->ustack_base > THREAD_TRAPFRAME(MAX_THREADS - 1) -
                           (2 * MAX_THREADS + 2) * PAGE_SIZE) {
         memset(t, 0, sizeof(*t));
+        list_init(&t->ready_node);
         p->tid_used[tid] = false;
         return 0;
     }
@@ -163,6 +239,7 @@ static TaskControlBlock *make_thread(ProcessControlBlock *p, u64 entry, u64 arg,
     cx->trap_handler = (u64)trap_handler;
     t->task_context = tcx_init(t->kstack);
     t->task_state = Ready;
+    ready_enqueue(t);
     p->live_threads++;
     return t;
 fail:
@@ -173,6 +250,7 @@ fail:
     }
     uvmunmap(&p->pagetable, floor_virts(virt_addr_from_size_t(stack_bottom)), 1, 1);
     memset(t, 0, sizeof(*t));
+    list_init(&t->ready_node);
     p->tid_used[tid] = false;
     return 0;
 }
@@ -180,7 +258,8 @@ fail:
 void app_init(void)
 {
     ProcessControlBlock *p = &processes[0];
-    if (!p->used || !make_thread(p, p->entry, 0, 0)) panic("app_init: no thread");
+    if (!p->used || !make_thread(p, p->entry, 0, 0, DEFAULT_PRIORITY))
+        panic("app_init: no thread");
 }
 
 TaskControlBlock *current_thread(void)
@@ -200,40 +279,55 @@ u64 get_current_trap_cx(void) { return current_thread()->trap_cx_paddr; }
 u64 current_thread_user_token(void) { return MAKE_SATP(current_proc()->pagetable.root_ppn.value); }
 int allocpid(void) { return nextpid++; }
 
-static int ready_slot(void)
-{
-    int start = current_slot < 0 ? 0 : (current_slot + 1) % MAX_THREADS;
-    for (int step = 0; step < MAX_THREADS; step++) {
-        int next = (start + step) % MAX_THREADS;
-        if (tasks[next].task_state == Ready) return next;
-    }
-    return -1;
-}
-
 void schedule(void)
 {
     reg_t sie = irq_save_raw(); /* Lives on THIS caller's stack across __switch. */
     assert(!in_hard_interrupt());
+    need_resched = false;
     TaskControlBlock *old = current_thread();
     if (!old) irq_assert_current_clean();
     TaskContext *oldcx = old ? &old->task_context :
         (scheduler_started ? &idle_context : &boot_context);
     if (old && old->task_state == Running) old->task_state = Ready;
-    int next = ready_slot();
+    int priority = highest_ready_priority();
     scheduler_started = true;
-    if (next >= 0) {
-        tasks[next].task_state = Running;
-        if (next == current_slot) {
+    if (priority >= 0) {
+        TaskControlBlock *next = next_ready_task((unsigned)priority);
+        assert(next->task_state == Ready || next->task_state == Running);
+        next->task_state = Running;
+        int next_slot = (int)(next - tasks);
+        if (next_slot == current_slot) {
             irq_restore_raw(sie);
             return;
         }
-        current_slot = next;
-        __switch(oldcx, &tasks[next].task_context);
+        current_slot = next_slot;
+        __switch(oldcx, &next->task_context);
     } else if (oldcx != &idle_context) {
         current_slot = -1;
         __switch(oldcx, &idle_context);
     }
     irq_restore_raw(sie);
+}
+
+void schedule_if_requested(void)
+{
+    assert(!intr_get() && !in_hard_interrupt());
+    if (need_resched) schedule();
+}
+
+void task_block_current(void)
+{
+    TaskControlBlock *t = current_thread();
+    assert(!intr_get() && t && t->task_state == Running);
+    ready_dequeue(t);
+    t->task_state = Blocked;
+}
+
+void task_wake(TaskControlBlock *t)
+{
+    assert(!intr_get() && t && t->task_state == Blocked);
+    t->task_state = Ready;
+    ready_enqueue(t);
 }
 
 static void idle_main(void)
@@ -243,7 +337,7 @@ static void idle_main(void)
     for (;;) {
         assert(!intr_get());
         irq_assert_current_clean();
-        if (ready_slot() >= 0) {
+        if (ready_bitmap) {
             schedule();
             continue;
         }
@@ -288,14 +382,54 @@ static void test_thread_start(void)
 
 TaskControlBlock *selftest_thread(ProcessControlBlock *p, int (*entry)(u64), u64 arg)
 {
+    return selftest_thread_priority(p, entry, arg, DEFAULT_PRIORITY);
+}
+
+TaskControlBlock *selftest_thread_priority(ProcessControlBlock *p,
+                                           int (*entry)(u64), u64 arg,
+                                           unsigned priority)
+{
     assert(!intr_get() && p && entry);
-    TaskControlBlock *t = make_thread(p, 0, 0, 0);
+    if (priority >= MAX_PRIORITIES) return 0;
+    TaskControlBlock *t = make_thread(p, 0, 0, 0, priority);
     if (!t) return 0;
     int slot = (int)(t - tasks);
     test_starts[slot].entry = entry;
     test_starts[slot].arg = arg;
     t->task_context.ra = (reg_t)test_thread_start;
     return t; /* SIE=0 throughout construction; ready task not yet visible. */
+}
+
+int selftest_scheduler_consistent(void)
+{
+    unsigned seen = 0;
+    for (unsigned priority = 0; priority < MAX_PRIORITIES; ++priority) {
+        struct list_head *head = &ready_lists[priority];
+        if (list_empty(head)) {
+            if (ready_bitmap & priority_mask(priority)) return 0;
+            if (ready_cursor[priority] != head) return 0;
+            continue;
+        }
+        if (!(ready_bitmap & priority_mask(priority))) return 0;
+        if (ready_cursor[priority] != head) {
+            bool cursor_found = false;
+            for (struct list_head *node = head->next; node != head; node = node->next)
+                if (node == ready_cursor[priority]) cursor_found = true;
+            if (!cursor_found) return 0;
+        }
+        for (struct list_head *node = head->next; node != head; node = node->next) {
+            TaskControlBlock *t = list_entry(node, TaskControlBlock, ready_node);
+            if (t < tasks || t >= tasks + MAX_THREADS || t->priority != priority ||
+                (t->task_state != Ready && t->task_state != Running)) return 0;
+            if (++seen > MAX_THREADS) return 0;
+        }
+    }
+    for (unsigned i = 0; i < MAX_THREADS; ++i) {
+        TaskControlBlock *t = &tasks[i];
+        bool should_be_ready = t->task_state == Ready || t->task_state == Running;
+        if (should_be_ready != (bool)list_linked(&t->ready_node)) return 0;
+    }
+    return 1;
 }
 #endif
 
@@ -316,6 +450,7 @@ static void reap_thread(TaskControlBlock *t)
     sfence_vma();
     p->tid_used[t->tid] = false;
     memset(t, 0, sizeof(*t));
+    list_init(&t->ready_node);
     irq_restore(sie);
 }
 
@@ -394,7 +529,7 @@ int __sys_fork(void)
         fs_unlock();
         return -1;
     }
-    TaskControlBlock *newt = make_thread(child, child->entry, 0, 0);
+    TaskControlBlock *newt = make_thread(child, child->entry, 0, 0, old->priority);
     if (!newt) { discard_unstarted(child); fs_unlock(); return -1; }
     PageTableEntry *src = find_pte(&parent->pagetable,
         floor_virts(virt_addr_from_size_t(old->ustack - PAGE_SIZE)));
@@ -479,7 +614,8 @@ int thread_create(u64 entry, u64 arg, u64 return_stub)
     ProcessControlBlock *p = current_proc();
     if (p->exiting || current_thread()->exit_requested) return -1;
     if (!user_executable(p, entry) || !user_executable(p, return_stub)) return -1;
-    TaskControlBlock *t = make_thread(p, entry, arg, return_stub);
+    TaskControlBlock *t = make_thread(p, entry, arg, return_stub,
+                                      current_thread()->priority);
     return t ? t->tid : -1;
 }
 
@@ -534,6 +670,7 @@ void thread_exit(int code)
     }
     if (p->exiting) code = p->exit_code; /* Request may arrive during final close. */
     t->exit_code = code;
+    ready_dequeue(t);
     t->task_state = Zombie;
     --p->live_threads;
     if (!p->live_threads) {

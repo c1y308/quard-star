@@ -22,7 +22,6 @@ static const PlatformDriver plic_driver = {"plic", plic_matches, PLATFORM_PLIC, 
 /* 启动准备：解析设备树，注册驱动并绑定设备资源。 */
 int board_prepare(reg_t hart, reg_t dtb)
 {
-    /* Only dereference a bounded, aligned address in accessible DRAM. */
     /* 加载设备树 */
     if ((dtb & 7) || dtb < 0x80000000UL || dtb > PHYSTOP - DT_BLOB_LIMIT)
         return DEV_EINVAL;

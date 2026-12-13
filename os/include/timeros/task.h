@@ -6,10 +6,13 @@
 #include <timeros/context.h>
 #include <timeros/irqstate.h>
 #include <timeros/waitqueue.h>
+#include <timeros/list.h>
 
 /* 最大任务数, 由 task.c 移至此处, 便于 loader.c 等模块共享 */
 #define MAX_TASKS 10
 #define MAX_THREADS 32
+#define MAX_PRIORITIES 32
+#define DEFAULT_PRIORITY 15
 #define MAX_FD 32
 #define MAX_HELD_LOCKS 2
 typedef struct OpenFile OpenFile;
@@ -49,6 +52,8 @@ typedef struct TaskControlBlock
 {
     TaskState task_state;
     int tid;
+    unsigned priority;
+    struct list_head ready_node;
     ProcessControlBlock* process;
     TaskContext task_context;
     u64 trap_cx_paddr;
@@ -76,6 +81,9 @@ u64 get_current_trap_cx();
 u64 current_thread_user_token();
 /* 任务调度*/
 void schedule();
+void schedule_if_requested(void);
+void task_block_current(void);
+void task_wake(struct TaskControlBlock *thread);
 int scheduler_is_started(void);
 /* 启动第一个任务*/
 void run_first_task();

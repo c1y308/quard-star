@@ -16,6 +16,20 @@ static inline int list_empty(const struct list_head *head)
     return head->next == head;
 }
 
+/* An unlinked node is self-linked. This also makes repeated removal visible. */
+static inline int list_linked(const struct list_head *entry)
+{
+    return entry->next && entry->prev && entry->next != entry && entry->prev != entry;
+}
+
+static inline void list_add(struct list_head *entry, struct list_head *head)
+{
+    entry->next = head->next;
+    entry->prev = head;
+    head->next->prev = entry;
+    head->next = entry;
+}
+
 static inline void list_add_tail(struct list_head *entry, struct list_head *head)
 {
     entry->prev = head->prev;

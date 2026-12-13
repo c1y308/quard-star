@@ -43,7 +43,7 @@ static int sleep_common(WaitQueue *q, bool interruptible)
     t->wait_queue = q;
     t->wait_entry = &entry;
     t->wait_interruptible = interruptible;
-    t->task_state = Blocked;
+    task_block_current();
     schedule();
 
     assert(!intr_get() && current_thread() == t && t->task_state == Running);
@@ -58,7 +58,7 @@ void wait_queue_interrupt(TaskControlBlock *t)
     assert(!intr_get() && t);
     if (t->task_state == Blocked && t->wait_interruptible) {
         wait_queue_remove(t);
-        t->task_state = Ready;
+        task_wake(t);
     }
 }
 
@@ -99,7 +99,7 @@ static void wake_first(WaitQueue *q)
     assert(t && t->task_state == Blocked);
     assert(t->wait_queue == q && t->wait_entry == entry);
     wait_queue_remove(t);
-    t->task_state = Ready;
+    task_wake(t);
 }
 
 static void check_queue(WaitQueue *q)

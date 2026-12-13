@@ -66,6 +66,8 @@ void selftest_boot(void) __attribute__((noreturn));
 void selftest_timer_irq(void);
 void selftest_before_wfi(void);
 TaskControlBlock *selftest_thread(ProcessControlBlock *, int (*)(u64), u64);
+TaskControlBlock *selftest_thread_priority(ProcessControlBlock *, int (*)(u64), u64, unsigned);
+int selftest_scheduler_consistent(void);
 u64 selftest_free_pages(void);
 ProcessControlBlock *test_process(void);
 void test_reap(ProcessControlBlock *);

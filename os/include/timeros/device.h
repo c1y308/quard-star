@@ -4,11 +4,25 @@
 #include <timeros/types.h>
 
 /* Kernel-only errors. User ABIs keep their existing -1 convention. */
-enum { DEV_EINVAL = -1, DEV_EEXIST = -2, DEV_ENODEV = -3,
-       DEV_ENOTREADY = -4, DEV_ENOTSUP = -5, DEV_ECANCELLED = -6,
-       DEV_EIO = -7, DEV_ENOSPC = -8 };
-enum device_type { DEVICE_CHAR, DEVICE_BLOCK };
-enum device_state { DEVICE_REGISTERED, DEVICE_INITIALIZING, DEVICE_READY, DEVICE_FAILED };
+enum {  DEV_EINVAL = -1,
+        DEV_EEXIST = -2, 
+        DEV_ENODEV = -3,
+        DEV_ENOTREADY  = -4,
+        DEV_ENOTSUP    = -5,
+        DEV_ECANCELLED = -6,
+        DEV_EIO        = -7,
+        DEV_ENOSPC     = -8
+    };
+
+enum device_type { DEVICE_CHAR,
+                   DEVICE_BLOCK
+                 };
+
+enum device_state { DEVICE_REGISTERED,
+                    DEVICE_INITIALIZING,
+                    DEVICE_READY,
+                    DEVICE_FAILED
+                  };
 
 typedef struct device Device;
 typedef struct driver Driver;

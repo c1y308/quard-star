@@ -15,7 +15,7 @@ typedef struct dt_property {
     const void *value;
     unsigned    length;
 
-    struct dt_property *next;
+    struct dt_property *next;   // 链表形式串联同一个 node 的 property
 } DtProperty;
 
 typedef struct dt_node {

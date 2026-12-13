@@ -11,24 +11,40 @@ typedef struct {
     const void *data;
 } DtMatch;
 
-enum platform_kind { PLATFORM_PLIC, PLATFORM_UART, PLATFORM_BLOCK };
-typedef struct platform_device PlatformDevice;
-typedef struct platform_driver {
-    const char *name;
-    const DtMatch *matches;
-    enum platform_kind kind;
-    int (*probe)(PlatformDevice *, const DtMatch *);
-} PlatformDriver;
-struct platform_device {
-    DtNode *node, *interrupt_parent;
-    const PlatformDriver *driver;
-    const DtMatch *match;
-    u64 base, size;
-    unsigned irq;
-    int error;
-    bool probed;
-    Device *device;
+enum platform_kind {
+    PLATFORM_PLIC,
+    PLATFORM_UART,
+    PLATFORM_BLOCK
 };
+
+typedef struct platform_device PlatformDevice;
+
+// 平台驱动
+typedef struct platform_driver {
+    const char      *name;      // 驱动名称
+    const DtMatch   *matches;   // 匹配机制
+
+    enum platform_kind kind;    // 驱动类型
+
+    int (*probe)(PlatformDevice *, const DtMatch *);    // 驱动初始化回调
+} PlatformDriver;
+
+// 平台设备实例
+struct platform_device {
+    DtNode *node;               // 对应的设备树节点
+    DtNode *interrupt_parent;   // 解释中断信息的上级节点
+
+    const PlatformDriver *driver;   // 绑定到该设备的驱动
+    const DtMatch        *match;    // 指向 driver 中指向的 DtMatch
+
+    u64 base, size;     // 设备寄存器等内存资源的起始地址和长度
+
+    unsigned irq;       // 设备中断号
+    int      error;     // 
+    bool     probed;    // 是否已经完成匹配
+    Device  *device;    // 对应的通用设备对象
+};
+
 typedef struct {
     u64 base, size;
     unsigned sources, context;
@@ -46,12 +62,15 @@ PlatformDevice *platform_device_at(unsigned);
 const PlatformPlic *platform_plic(void);
 const DtNode *platform_error_node(void);
 
-/* Kernel boot only. KEEP sections collect function pointers, not constructors. */
+
+// 回调函数
 typedef int (*InitCall)(void);
+
 #define DRIVER_INITCALL(fn) static InitCall const init_driver_##fn \
     __attribute__((used, section(".initcall.driver"), aligned(8))) = fn
 #define PROBE_INITCALL(fn) static InitCall const init_probe_##fn \
     __attribute__((used, section(".initcall.probe"), aligned(8))) = fn
+    
 int initcall_run_drivers(void);
 int initcall_run_probes(void);
 

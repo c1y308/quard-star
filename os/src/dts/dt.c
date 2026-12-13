@@ -75,12 +75,14 @@ fail:
 // 把 DTB 中按顺序排列的节点和属性，组织成内存中方便查询的树
 static int unflatten(bool dry)
 {
-    DtNode *parents[DT_DEPTH_LIMIT], *last_child[DT_DEPTH_LIMIT];
+    DtNode *parents[DT_DEPTH_LIMIT];    // 当前深度分支 depth 的父节点
+    DtNode *last_child[DT_DEPTH_LIMIT]; // 当前深度分支 depth 的最后一个 child 节点
+
     DtNode **all = &tree.nodes;
     cursor = 0;
     int offset = -1, depth = -1;
 
-    // 遍历 node，按照深度组织
+    // 遍历 node，按照深度优先遍历，传入当前 offset，返回的 offset 是下一个 node token 位置 
     while ((offset = fdt_next_node(owned_blob, offset, &depth)) >= 0) {
         if (depth < 0)  // 深度信息回到 -1，遍历完毕所有节点
             break;
@@ -94,58 +96,72 @@ static int unflatten(bool dry)
         if (!node)
             return DEV_ENOSPC;
 
-        // 第二次把节点组织为树
+        // 把 node 组织为树
         if (!dry) {
             node->name = fdt_get_name(owned_blob, offset, 0);
             if (!node->name)
                 return DEV_EINVAL;
 
-            // 0 为根节点，因此 只有深度大于等于  1 才有父节点
+            // depth >= 1 才有父节点
             if (depth) {
-                // 记录父节点
+                // 记录当前 node 的父节点
                 node->parent = parents[depth - 1];
 
-                // 记录兄弟信息
+                // 世子之争
+                // 有兄弟节点，记录当前 node 的兄弟节点
                 if (last_child[depth - 1])
                     last_child[depth - 1]->sibling = node;
                 else 
+                // 父节点没有 child 节点，当前 node 作为 父节点的 child 节点
                     node->parent->child = node;
 
+                // 当前 node 作为 父节点的 last_child 节点
                 last_child[depth - 1] = node;
             }
+            // 0 depth为根节点
             else if(depth == 0)
                 tree.root = node;
 
-            // 当前节点作为当前深度的新的父节点
+            // 因为是深度优先遍历，当前 node 作为当前深度分支当前 depth 的父节点
             parents[depth]    = node;
             last_child[depth] = 0;
 
-            *all = node;
-            all  = &node->next;
+            *all = node;        
+             all = &node->next;
             ++tree.node_count;
         }
 
+        // 把当前 node 的 property 组织成链表
         DtProperty **last = dry ? 0 : &node->properties;
         int prop;
         fdt_for_each_property_offset(prop, owned_blob, offset) {
             DtProperty *property = reserve(sizeof(*property), dry);
-            if (!property) return DEV_ENOSPC;
+            // 分配当前 property 的内存
+            if (!property)
+                return DEV_ENOSPC;
+            // 填写内存
             if (!dry) {
+                // 依据 offset 获取 property 的 name、value、len
                 int len;
                 property->value  = fdt_getprop_by_offset(owned_blob, prop, &property->name, &len);
                 property->length = len;
 
-                for (DtProperty *q = node->properties; q; q = q->next)
-                    if (!strcmp(q->name, property->name)) return DEV_EEXIST;
-                    
+                // 遍历当前 node 的 property 链表，禁止同名
+                for (DtProperty *q = node->properties; q; q = q->next){
+                    if (!strcmp(q->name, property->name))
+                        return DEV_EEXIST;
+                }
+                // 把 property 插入当前链表
                 *last = property;
-                last  = &property->next;
+                 last = &property->next;
+
                 ++tree.property_count;
             }
         }
         if (prop != -FDT_ERR_NOTFOUND)
             return DEV_EINVAL;
     }
+
     return offset < 0 && offset != -FDT_ERR_NOTFOUND ? DEV_EINVAL : 0;
 }
 
@@ -216,6 +232,7 @@ int dt_read_string(const DtNode *n, const char *name, const char **out)
 // 读取字符串数组指定索引的属性值
 int dt_string_at(const DtNode *n, const char *name, unsigned index, const char **out)
 {
+    // 依据 node 获取 指定的 property
     const DtProperty *p = dt_property(n, name);
     if (!out) return DEV_EINVAL;
     if (!p)   return DEV_ENODEV;
@@ -226,15 +243,14 @@ int dt_string_at(const DtNode *n, const char *name, unsigned index, const char *
 
     unsigned pos = 0;   // 当前正在解析的字节位置
     unsigned i   = 0;   // 当前正在解析的字符串下标
-    /* 按字节逐字节遍历 */
+
+    /* 逐字节遍历当前 property */
     while (pos < p->length) {
-        // 获取当前字节位置的字符
         const char *s = (const char *)p->value + pos;
-        // 获取当前字符串的长度（遍历到 `/0`）
+        // 获取当前字符串的字节数（遍历到 `/0`）
         unsigned len  = 0;
         while (pos + len < p->length && s[len])
             ++len;
-        if (pos + len == p->length || !len) return DEV_EINVAL;
 
         // 如果当前字符串下标等于目标下标，则返回该字符串的指针
         if (i++ == index) {
