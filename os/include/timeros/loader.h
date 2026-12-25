@@ -64,10 +64,11 @@ typedef struct {
 /* Own only image resources, never copy PCB queues, lifecycle or descriptors. */
 typedef struct loaded_image {
     PageTable pagetable;
-    u64 base_size, ustack_base, entry;
+    VirtAddr base_size;
+    u64 ustack_base, entry;
 } LoadedImage;
-/* Caller owns FS and supplies an empty initialized page table. */
-int load_elf(unsigned inode, LoadedImage *image);
+#include <timeros/embedded_app.h>
+int load_elf(const EmbeddedApp *app, LoadedImage *image);
 void load_initproc(void);
 
 #endif

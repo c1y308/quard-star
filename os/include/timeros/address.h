@@ -12,11 +12,9 @@
 #define VPN_WIDTH_SV39 (VA_WIDTH_SV39 - PAGE_SIZE_BITS)  // 虚拟页号 27位 [38:12]
 
 //内核开始地址
-#define KERNBASE 0x80200000L  
+#define KERNBASE 0x80200000L
 //物理地址结束地址
 #define PHYSTOP (KERNBASE + 128*1024*1024)
-
-
 // Sv39的最大地址空间 512G
 #define MAXVA (1L << (9 + 9 + 9 + 12 - 1))
 
@@ -84,14 +82,24 @@ typedef struct {
 
 
 
-
-void frame_alloctor_init();
-void kvminit();
-void kvminithart();
+void frame_allocator_init(void);
+void kvm_init(void);
+void kvm_init_hart(void);
 PhysPageNum kalloc(void);
 void kfree(PhysPageNum ppn);
-void PageTable_map(PageTable* pt,VirtAddr va, PhysAddr pa, u64 size ,uint8_t pteflgs);
-int PageTable_try_map(PageTable* pt, u64 va, u64 pa, uint8_t flags);
+PhysPageNum kalloc_pages(size_t count);
+void kfree_pages(PhysPageNum page, size_t count);
+void *kzalloc(size_t bytes);
+void kzfree(void *object);
+/* 连续映射 npages 页，供内核初始化使用。 */
+void page_table_map(PageTable* pt, VirtPageNum vpn, PhysPageNum ppn, size_t npages, uint8_t flags);
+/* 尝试映射单页，失败返回 -1 并回滚新建的页表。 */
+int page_table_try_map(PageTable* pt, VirtPageNum vpn, PhysPageNum ppn, uint8_t flags);
+/* 解除单页映射，保留物理页。成功返回 0，可选输出原页号；未映射返回 -1。 */
+int page_table_unmap(PageTable* pt, VirtPageNum vpn, PhysPageNum* old_ppn);
+/* 解除单页映射并释放独占物理页。成功返回 0，未映射返回 -1。 */
+int page_table_unmap_free(PageTable* pt, VirtPageNum vpn);
+void page_table_free(PageTable* pt);
 
 VirtAddr virt_addr_from_size_t(uint64_t v);
 PhysAddr phys_addr_from_size_t(uint64_t v);
@@ -99,13 +107,10 @@ PhysAddr phys_addr_from_phys_page_num(PhysPageNum ppn);
 PhysPageNum floor_phys(PhysAddr addr);
 VirtPageNum virt_page_num_from_virt_addr(VirtAddr virt_addr);
 VirtPageNum virt_page_num_from_size_t(uint64_t v);
-VirtPageNum floor_virts(VirtAddr virt_addr);
+VirtPageNum floor_virt(VirtAddr virt_addr);
 /* 根据虚拟页号查找页表项, 不存在时返回 NULL (定义见 address.c) */
 PageTableEntry* find_pte(PageTable* pt, VirtPageNum vpn);
 
-/* 用户地址空间管理 (进程 fork/exec/exit 使用) */
-int uvmcopy(PageTable* old, PageTable* new, u64 sz);
-void uvmunmap(PageTable* pt, VirtPageNum vpn, u64 npages, int do_free);
-void uvmfree(PageTable* pt, u64 sz);
-void proc_freepagetable(PageTable* pagetable, u64 sz);
+/* 用户映射范围为 [0, end)，end 为页对齐的虚拟地址。 */
+int uvm_copy(PageTable* old, PageTable* new, VirtAddr end);
 #endif

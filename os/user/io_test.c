@@ -4,10 +4,10 @@
 
 static volatile unsigned long progress;
 static volatile int stop;
-static char source[2048], target[2048];
+
 
 /* No yielding or I/O: returning to the main thread requires user timer
- * preemption. Only the main thread accesses the unsynchronized filesystem. */
+ * preemption. */
 static int compute(u64 unused)
 {
     (void)unused;
@@ -25,15 +25,6 @@ int main(void)
         if (sys_read(0, input, 0) != 0) goto fail;
         printf("IO_USER_INPUT_READY round=%d\n", round);
         if (sys_read(0, input, sizeof(input)) != 1 || input[0] != 'a' + round) goto fail;
-        for (unsigned j = 0; j < sizeof(source); ++j) source[j] = (char)(j + round * 19);
-        int fd = sys_open("ioblocking", FS_CREATE | FS_RDWR);
-        if (fd < 3 || sys_write(fd, source, sizeof(source)) != sizeof(source) || sys_close(fd) < 0)
-            goto fail;
-        fd = sys_open("ioblocking", FS_RDONLY);
-        if (fd < 3 || sys_read(fd, target, sizeof(target)) != sizeof(target) || sys_close(fd) < 0)
-            goto fail;
-        for (unsigned j = 0; j < sizeof(source); ++j)
-            if (source[j] != target[j]) goto fail;
     }
     stop = 1;
     int code;

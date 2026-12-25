@@ -5,7 +5,7 @@ from pathlib import Path
 import struct
 import subprocess
 ROOT = Path(__file__).resolve().parents[2]
-BUILD = ROOT / 'test/dt/build/host'
+BUILD = ROOT / 'test/dt/build/current/host'
 BASE = (ROOT / 'dts/quard_star_kernel.dts').read_text()
 
 def run(args):
@@ -29,7 +29,7 @@ def main():
         ('compat-list', BASE.replace('compatible = "ns16550a";', 'compatible = "vendor,unknown", "ns16550a";'), 'prepare', 0),
         ('disabled', BASE.replace('uart1: uart@10001000 {', 'uart1: uart@10001000 { status = "disabled";'), 'prepare', 0),
         ('bad-phandle', BASE.replace('interrupt-parent = <&plic>;', 'interrupt-parent = <0xdead>;'), 'prepare', -1),
-        ('bad-cells', BASE.replace('interrupts = <11>;', 'interrupts = <11 12>;'), 'prepare', -1),
+        ('multiple-irqs', BASE.replace('interrupts = <11>;', 'interrupts = <11 12>;'), 'prepare', 0),
         ('irq-zero', BASE.replace('interrupts = <11>;', 'interrupts = <0>;'), 'prepare', -1),
         ('irq-high', BASE.replace('interrupts = <11>;', 'interrupts = <127>;'), 'prepare', -1),
         ('irq-duplicate', BASE.replace('interrupts = <11>;', 'interrupts = <10>;'), 'prepare', -2),
@@ -37,7 +37,6 @@ def main():
         ('ram', BASE.replace('reg = <0 0x10001000 0 0x1000>;', 'reg = <0 0x82000000 0 0x1000>;'), 'prepare', -1),
         ('zero-size', BASE.replace('reg = <0 0x10001000 0 0x1000>;', 'reg = <0 0x10001000 0 0>;'), 'prepare', -1),
         ('unaligned-plic', BASE.replace('0x0c000000 0 0x210000', '0x0c000001 0 0x210000'), 'prepare', -1),
-        ('unaligned-virtio', BASE.replace('0x10100000 0 0x1000', '0x10100001 0 0x1000'), 'prepare', -1),
         ('overflow', BASE.replace('reg = <0 0x10001000 0 0x1000>;', 'reg = <0xffffffff 0xfffffff0 0 0x1000>;'), 'prepare', -1),
         ('ranges', BASE.replace('ranges;', 'ranges = <0 0 0 0 0 0x20000000>;'), 'prepare', -5),
         ('no-context', BASE.replace('&cpu0_intc 9', '&cpu0_intc 11'), 'prepare', -1),
@@ -47,9 +46,26 @@ def main():
         ('bad-ndev', BASE.replace('riscv,ndev = <126>;', 'riscv,ndev = <127>;'), 'prepare', -1),
         ('unknown', BASE.replace('compatible = "ns16550a";', 'compatible = "vendor,unknown";'), 'prepare', 0),
         ('disabled-bus', BASE.replace('    soc {', '    soc { status = "disabled";'), 'prepare', -3),
-        ('extended-device', BASE.replace('interrupts = <11>;', 'interrupts-extended = <&plic 11>;'), 'prepare', -5),
-        ('capacity', BASE.rsplit('};',1)[0] + ''.join(f'x{i} {{ compatible="test,unknown"; }};' for i in range(20)) + '};', 'prepare', -8),
+        ('extended-device', BASE.replace('interrupts = <11>;', 'interrupts-extended = <&plic 11>;'), 'prepare', 0),
+        ('capacity', BASE.rsplit('};',1)[0] + ''.join(f'x{i} {{ compatible="test,unknown"; }};' for i in range(20)) + '};', 'prepare', 0),
     ]
+    cases += [
+        ('same-page-regions', BASE.replace('reg = <0 0x10001000 0 0x1000>;', 'reg = <0 0x10001000 0 0x100 0 0x10001200 0 0x100>; reg-names="rx", "tx";'), 'prepare', 0),
+        ('reg-overlap-own', BASE.replace('reg = <0 0x10001000 0 0x1000>;', 'reg = <0 0x10001000 0 0x100 0 0x10001080 0 0x100>;'), 'prepare', -2),
+        ('reg-names-short', BASE.replace('reg = <0 0x10001000 0 0x1000>;', 'reg = <0 0x10001000 0 0x100 0 0x10001200 0 0x100>; reg-names="rx";'), 'prepare', -1),
+        ('reg-names-duplicate', BASE.replace('reg = <0 0x10001000 0 0x1000>;', 'reg = <0 0x10001000 0 0x100 0 0x10001200 0 0x100>; reg-names="rx", "rx";'), 'prepare', -2),
+        ('reg-names-extra', BASE.replace('interrupts = <11>;', 'interrupts = <11>; reg-names="a", "b";'), 'prepare', -1),
+        ('irq-names-short', BASE.replace('interrupts = <11>;', 'interrupts = <11 12>; interrupt-names="rx";'), 'prepare', -1),
+        ('irq-names-duplicate', BASE.replace('interrupts = <11>;', 'interrupts = <11 12>; interrupt-names="rx", "rx";'), 'prepare', -2),
+        ('irq-duplicate-own', BASE.replace('interrupts = <11>;', 'interrupts = <11 11>;'), 'prepare', -2),
+        ('multiple-extended', BASE.replace('interrupts = <11>;', 'interrupts-extended = <&plic 11 &plic 12>; interrupt-names="rx", "tx";'), 'prepare', 0),
+        ('bad-extended', BASE.replace('interrupts = <11>;', 'interrupts-extended = <&plic>;'), 'prepare', -1),
+        ('extended-and-interrupts', BASE.replace('interrupts = <11>;', 'interrupts = <11>; interrupts-extended = <&plic 11>;'), 'prepare', -1),
+        ('poll-only-software', BASE.rsplit('};',1)[0]+'soft { compatible="test,software"; }; };', 'prepare', 0),
+        ('required-probe-fail', BASE, 'required-probe-fail', 0),
+        ('optional-probe-fail', BASE, 'optional-probe-fail', 0),
+    ]
+    cases += [(f'alloc-{i}', BASE, 'alloc', i) for i in range(7)]
     one_cell = BASE.replace('#address-cells = <2>;', '#address-cells = <1>;').replace('#size-cells = <2>;', '#size-cells = <1>;')
     import re
     one_cell = re.sub(r'reg = <0 (0x[0-9a-f]+) 0 (0x[0-9a-f]+)>;', r'reg = <\1 \2>;', one_cell)

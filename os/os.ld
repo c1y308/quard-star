@@ -30,8 +30,9 @@ SECTIONS
         __probe_init_start = .;
         KEEP(*(.initcall.probe))
         __probe_init_end = .;
-		*(.rodata .rodata.*)
+		*(.rodata .rodata.* .srodata .srodata.*)
 		. = ALIGN(4K);
+		PROVIDE(erodata = .);
 	} >ram
 
 

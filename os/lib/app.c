@@ -13,7 +13,7 @@ uint64_t syscall(size_t id, reg_t arg1, reg_t arg2, reg_t arg3) {
     return a0;
 }
 
-uint64_t sys_write(size_t fd, const char* buf, size_t len)
+long sys_write(size_t fd, const void *buf, size_t len)
 {
     return syscall(__NR_write,fd,(reg_t)buf, len);
 }
@@ -38,7 +38,7 @@ uint64_t sys_gettime()
     return syscall(__NR_gettimeofday,0,0,0);
 }
 
-int sys_read(size_t fd ,const char* buf , size_t len)
+long sys_read(size_t fd, void *buf, size_t len)
 {
     return syscall(__NR_read,fd,(reg_t)buf, len);
 }
@@ -91,8 +91,14 @@ int sys_thread_create(int (*entry)(u64), u64 arg)
 int sys_gettid(void) { return (int)syscall(__NR_gettid, 0, 0, 0); }
 int sys_getpid(void) { return (int)syscall(__NR_getpid, 0, 0, 0); }
 int sys_waittid(int tid) { return (int)syscall(__NR_waittid, tid, 0, 0); }
+
 void sys_thread_exit(int code)
 {
     syscall(__NR_thread_exit, code, 0, 0);
     for (;;) sys_yield();
+}
+
+int sys_poll(struct pollfd *fds, unsigned count, int timeout_ms)
+{
+    return (int)syscall(__NR_poll, (reg_t)fds, count, timeout_ms);
 }

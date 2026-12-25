@@ -49,6 +49,7 @@ DtNode *dt_find_path(const char *);
 DtNode *dt_find_phandle(u32);
 DtNode *dt_resolve_path(const char *); /* absolute path or /aliases name, optional :options */
 bool dt_available(const DtNode *);
+int dt_get_reg_at(const DtNode *, unsigned, u64 *, u64 *);
 int dt_get_reg(const DtNode *, u64 *, u64 *);
 int dt_get_irq(const DtNode *, DtNode **, unsigned *);
 

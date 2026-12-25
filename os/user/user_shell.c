@@ -1,5 +1,6 @@
 #include <timeros/types.h>
 #include <timeros/syscall.h>
+#include <timeros/stdio.h>
 #include <timeros/string.h>
 
 #define LF 0x0a
@@ -49,6 +50,7 @@ int main()
             }
             break;
         default:
+            if (strlen(line) >= sizeof(line) - 1) break;
             printf("%c",c);
             strncat(line,(char*)&c,1);
             break;

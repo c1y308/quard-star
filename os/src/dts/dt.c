@@ -333,7 +333,7 @@ bool dt_available(const DtNode *n)
 }
 
 
-int dt_get_reg(const DtNode *n, u64 *addr, u64 *size)
+int dt_get_reg_at(const DtNode *n, unsigned index, u64 *addr, u64 *size)
 {
     if (!n || !n->parent || !addr || !size) return DEV_EINVAL;
     u32 ac = 2, sc = 1;
@@ -343,11 +343,13 @@ int dt_get_reg(const DtNode *n, u64 *addr, u64 *size)
     if (err && err != DEV_ENODEV) return err;
     if (ac < 1 || ac > 2 || sc < 1 || sc > 2) return DEV_ENOTSUP;
     const DtProperty *p = dt_property(n, "reg");
-    if (!p || p->length != (ac + sc) * 4) return DEV_EINVAL;
+    if (!p || !p->length || p->length % ((ac + sc) * 4)) return DEV_EINVAL;
+    if (index >= p->length / ((ac + sc) * 4)) return DEV_ENODEV;
+    const u8 *value = (const u8 *)p->value + index * (ac + sc) * 4;
     *addr = 0;
     *size = 0;
-    for (unsigned i = 0; i < ac; ++i) *addr = (*addr << 32) | read_big_endian((const u8 *)p->value + i * 4);
-    for (unsigned i = 0; i < sc; ++i) *size = (*size << 32) | read_big_endian((const u8 *)p->value + (ac + i) * 4);
+    for (unsigned i = 0; i < ac; ++i) *addr = (*addr << 32) | read_big_endian(value + i * 4);
+    for (unsigned i = 0; i < sc; ++i) *size = (*size << 32) | read_big_endian(value + (ac + i) * 4);
     for (const DtNode *bus = n->parent; bus && bus->parent; bus = bus->parent) {
         p = dt_property(bus, "ranges");
         if (!p || p->length) return DEV_ENOTSUP;
@@ -371,3 +373,5 @@ int dt_get_irq(const DtNode *n, DtNode **parent, unsigned *irq)
         dt_read_u32(*parent, "#interrupt-cells", &cells) || cells != 1) return DEV_EINVAL;
     return dt_read_u32(n, "interrupts", irq);
 }
+
+int dt_get_reg(const DtNode *n, u64 *addr, u64 *size) { return dt_get_reg_at(n,0,addr,size); }

@@ -1,7 +1,4 @@
 #include <timeros/os.h>
-#ifdef TIMEROS_SCHED_SELFTEST
-#include <selftest.h>
-#endif
 
 void os_main(reg_t hart, reg_t dtb)
 {
@@ -13,36 +10,32 @@ void os_main(reg_t hart, reg_t dtb)
    if (board_error) { printk("board prepare failed: %d\n", board_error); panic("board preparation failed"); }
 
    // 内存分配器初始化
-   frame_alloctor_init();
+   frame_allocator_init();
+   board_error = board_resources_prepare(hart);
+   if (board_error) { printk("board prepare failed: %d\n", board_error); panic("board preparation failed"); }
    
    //初始化内存
-   kvminit();
+   kvm_init();
 
-   // 软件同步状态不依赖设备；设备在页表和 trap 就绪后初始化。
-   fs_sync_init();
-   binit();
-
-   //初始化进程控制块
-   procinit();
+   // 初始化进程表、线程表和调度器
+   proc_init();
+   task_init();
+   sched_init();
 
    //映射内核
-   kvminithart();
+   kvm_init_hart();
 
    //trap初始化
    set_kernel_trap_entry();
    timer_init();
    device_init();
+   fs_init();
    printk("BOOT_READY dt=1 ticks=%ld timebase=10000000\n", (long)(r_mtime()-boot_start));
 
-#ifdef TIMEROS_SCHED_SELFTEST
-   selftest_boot(); /* Separate firmware; each suite chooses its disk fixtures. */
-#endif
 
-   // 设备中断就绪后再执行磁盘 I/O。
-   fs_init();
    load_initproc();
    app_init();
 
-   run_first_task();
+   sched_start();
 
 }

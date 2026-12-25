@@ -1,7 +1,8 @@
 #ifndef TOS_STDIO_H__
 #define TOS_STDIO_H__
 
-#include <timeros/os.h>
+#include <stdarg.h>
+#include <timeros/types.h>
 
 int _vsnprintf(char * out, size_t n, const char* s, va_list vl);
 void panic(char *s);

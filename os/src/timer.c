@@ -23,7 +23,12 @@ void timer_init()
 }
 
 
-/* 以us为单位返回时间 */
+u64 deadline_after_ms(unsigned ms)
+{
+    return r_mtime() + (u64)ms * (CLOCK_FREQ / 1000);
+}
+
+/* Legacy sys_gettime ABI returns scheduler ticks. */
 uint64_t get_time_us()
 {
     reg_t time =  r_mtime() / (CLOCK_FREQ / TICKS_PER_SEC);

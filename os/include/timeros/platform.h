@@ -3,18 +3,15 @@
 
 #include <dts/dt.h>
 
-#define PLATFORM_DEVICE_LIMIT 16U
-#define PLATFORM_DRIVER_LIMIT 8U
-
 typedef struct {
     const char *compatible;
     const void *data;
 } DtMatch;
 
+/* Only PLIC affects ordering; all other kinds use generic device handling. */
 enum platform_kind {
     PLATFORM_PLIC,
     PLATFORM_UART,
-    PLATFORM_BLOCK
 };
 
 typedef struct platform_device PlatformDevice;
@@ -27,6 +24,10 @@ typedef struct platform_driver {
     enum platform_kind kind;    // 驱动类型
 
     int (*probe)(PlatformDevice *, const DtMatch *);    // 驱动初始化回调
+    int (*validate)(const PlatformDevice *); /* Pure: no MMIO access. */
+    const char *alias_prefix, *device_prefix;
+    enum device_type type;
+    Driver *owner; /* Registration pins the runtime driver. */
 } PlatformDriver;
 
 // 平台设备实例
@@ -41,8 +42,14 @@ struct platform_device {
 
     unsigned irq;       // 设备中断号
     int      error;     // 
-    bool     probed;    // 是否已经完成匹配
+    bool     probed;    // 是否已经尝试 probe
     Device  *device;    // 对应的通用设备对象
+    DeviceResource *resources;
+    unsigned resource_count;
+    struct platform_device *next;
+    char name[DEVICE_NAME_LIMIT];
+    unsigned instance;
+    bool required, mapped, binding;
 };
 
 typedef struct {
@@ -50,11 +57,20 @@ typedef struct {
     unsigned sources, context;
 } PlatformPlic;
 
-/* 先注册驱动，再解析平台资源并按 PLIC、其他设备的顺序探测。 */
+// 注册驱动到驱动表
 int platform_driver_register(const PlatformDriver *);
+
+// 递归扫描设备树收集 device node
 int platform_prepare(u64 hart);
+// 依据 Node 匹配 驱动的 DtMatch
 const PlatformDriver *platform_match(const DtNode *, const DtMatch **);
 int platform_probe_all(void);
+int platform_unbind(PlatformDevice *);
+int platform_bind(PlatformDevice *);
+int platform_driver_unregister(const PlatformDriver *);
+int platform_name_devices(void);
+void platform_mark_mapped(void);
+const DeviceResource *platform_resource(const PlatformDevice *, enum resource_type, unsigned);
 
 /* 查询平台设备及资源。 */
 unsigned platform_device_count(void);

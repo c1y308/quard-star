@@ -1,7 +1,7 @@
 #ifndef TOS_STRING_H__
 #define TOS_STRING_H__
 
-#include <timeros/os.h>
+#include <timeros/types.h>
 size_t strlen(const char *str);
 int strcmp(const char *lhs, const char *rhs);
 void strncat(char *dest, const char *src, int n);

@@ -1,7 +1,7 @@
 #ifndef TOS_RISCV_H__
 #define TOS_RISCV_H__
 
-#include "os.h"
+#include <timeros/types.h>
 
 /* 读取 sepc 寄存器的值 */
 static inline reg_t r_sepc()
@@ -105,7 +105,7 @@ static inline reg_t r_satp()
 static inline void sfence_vma()
 {
   // the zero, zero means flush all TLB entries.
-  asm volatile("sfence.vma zero, zero");
+  asm volatile("sfence.vma zero, zero" ::: "memory");
 }
 
 // 关闭中断

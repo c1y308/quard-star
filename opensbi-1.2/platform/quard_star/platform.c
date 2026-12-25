@@ -87,9 +87,18 @@ fail:
 
 static int quard_star_early_init(bool cold_boot)
 {
-
-		return 0;
-
+	/* Match the per-hart SRAM mailboxes in boot/start.s. Hart 0 has
+	 * finished loading the images and won the cold boot election. */
+	if (cold_boot) {
+		volatile u32 *release = (volatile u32 *)0x8000;
+		asm volatile ("fence rw, w" ::: "memory");
+		for (u32 i = 0; i < platform.hart_count; i++) {
+			u32 hart = quard_star_hart_index2id[i];
+			if (hart)
+				release[hart] = 1;
+		}
+	}
+	return 0;
 }
 
 static int quard_star_final_init(bool cold_boot)
@@ -157,7 +166,7 @@ static u64 quard_star_tlbr_flush_limit(void)
 }
 
 const struct sbi_platform_operations platform_ops = {
-	.early_init		= quard_star_early_init,             //早期初始化，不需要
+	.early_init		= quard_star_early_init,
 	.final_init		= quard_star_final_init,            //最终初始化，需要
 	.early_exit		= quard_star_early_exit,            //早期退出，不需要
 	.final_exit		= quard_star_final_exit,            //最终退出，不需要

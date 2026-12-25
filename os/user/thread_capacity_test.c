@@ -1,5 +1,6 @@
 #include <timeros/types.h>
 #include <timeros/syscall.h>
+#include <timeros/stdio.h>
 #include <timeros/string.h>
 
 static volatile int release_workers;

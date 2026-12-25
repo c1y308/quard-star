@@ -1,20 +1,19 @@
-#ifndef TOS_STACK_H__
-#define TOS_STACK_H__
+#ifndef TOS_STACK_H
+#define TOS_STACK_H
 
-#include <timeros/os.h>
+#include <timeros/address.h>
 
-#define MAX_SIZE 10000
+// 为每个物理页预留一个页号槽位。
+#define FRAME_STACK_SIZE ((PHYSTOP - KERNBASE) / PAGE_SIZE)
 
 typedef struct {
-    u64 data[MAX_SIZE];
-    int top;    // 不能定义成无符号类型，不然会导致 -1 > 0
+    u64 data[FRAME_STACK_SIZE];
+    int top;  // -1 表示空栈
 } Stack;
 
-void initStack(Stack *stack);
-bool isEmpty(Stack *stack);
-bool isFull(Stack *stack);
-void push(Stack *stack, u64 value);
-u64 pop(Stack *stack);
-u64 top(Stack *stack);
+void stack_init(Stack *stack);
+bool stack_is_empty(const Stack *stack);
+void stack_push(Stack *stack, u64 value);
+u64 stack_pop(Stack *stack);
 
 #endif

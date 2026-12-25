@@ -7,7 +7,6 @@
     aliases {
         serial0 = &uart0;
         serial1 = &uart1;
-        disk0 = &virtio0;
     };
     chosen { stdout-path = "/soc/uart@10000000:115200n8"; };
     cpus {
@@ -46,11 +45,6 @@
             interrupts = <11>;
             clock-frequency = <3686400>;
             current-speed = <115200>;
-        };
-        virtio0: virtio@10100000 {
-            compatible = "virtio,mmio";
-            reg = <0 0x10100000 0 0x1000>;
-            interrupts = <1>;
         };
         plic: interrupt-controller@c000000 {
             compatible = "riscv,plic0";

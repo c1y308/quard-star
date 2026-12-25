@@ -4,28 +4,20 @@
 #       pc-bios/*.bin (145个) 与 *.dtb 等固件/资源文件。一律用"目录级"忽略。
 # =============================================================================
 
-# ===== 本地测试文件 =====
-/test/
+# ===== 测试与内核构建产物 =====
+/test/*/build/
+/test/*/__pycache__/
+/os/apps.S
+/os/dts/*.o
+/os/.cache/
 
 # ===== 构建产物目录(整体忽略) =====
 /output/
 /qemu-11.1.1/build/
 /opensbi-1.2/build/
 /trusted_domain/build/
-/test/uart/build/
-/test/sched/build/
-/test/waitqueue/build/
-/test/idle/build/
-/test/irq/build/
-/test/mutex/build/
-/test/uartio/build/
-/test/diskio/build/
-/test/fsio/build/
-/test/cancel/build/
-/test/exit/build/
-/test/procwait/build/
-/test/device/build/
-/test/common/__pycache__/
+/trusted_domain/compile_commands.json
+/trusted_domain/.cache/
 /os/.irq-debug-config
 
 # ===== 日志 =====

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate clangd commands from the kernel, user, and host-tool Makefiles."""
+"""Generate clangd commands from the kernel and user Makefiles."""
 
 import json
 import shlex
@@ -57,7 +57,6 @@ def main():
     entries = {}
     add_commands(entries, OS / "user", dry_run(OS / "user", "all"))
     add_commands(entries, OS, dry_run(OS, "os.elf"), replace=True)
-    add_commands(entries, OS, dry_run(OS, "mkfs.out", "test_easyfs.out"))
     DATABASE.write_text(json.dumps([entries[k] for k in sorted(entries)], indent=2) + "\n")
     print(f"{DATABASE}: {len(entries)} C translation units")
 

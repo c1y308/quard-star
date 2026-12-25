@@ -17,10 +17,12 @@ mkdir $SHELL_FOLDER/output
 fi  
 
 QEMU_BUILD_DIR="$SHELL_FOLDER/../qemu-build"
-if [ ! -x "$SHELL_FOLDER/output/qemu/bin/qemu-system-riscv64" ]; then
+if [[ ${1:-} == --rebuild-qemu || ! -x "$SHELL_FOLDER/output/qemu/bin/qemu-system-riscv64" ]]; then
     mkdir -p "$QEMU_BUILD_DIR"
     cd "$QEMU_BUILD_DIR"
-    "$SHELL_FOLDER/qemu-11.1.1/configure" --prefix="$SHELL_FOLDER/output/qemu" --target-list=riscv64-softmmu --enable-gtk --enable-vte --disable-gio --disable-docs
+    if [ ! -f build.ninja ]; then
+        "$SHELL_FOLDER/qemu-11.1.1/configure" --prefix="$SHELL_FOLDER/output/qemu" --target-list=riscv64-softmmu --enable-gtk --enable-vte --disable-gio --disable-docs
+    fi
     make -j"$(nproc)"
     make install
 fi
@@ -46,23 +48,20 @@ if [ ! -d "$SHELL_FOLDER/output/opensbi" ]; then
 mkdir $SHELL_FOLDER/output/opensbi
 fi  
 cd $SHELL_FOLDER/opensbi-1.2
-make CROSS_COMPILE=$CROSS_PREFIX- PLATFORM=quard_star
-cp -r $SHELL_FOLDER/opensbi-1.2/build/platform/quard_star/firmware/*.bin $SHELL_FOLDER/output/opensbi/
+make O="$SHELL_FOLDER/output/opensbi/build" CROSS_COMPILE=$CROSS_PREFIX- PLATFORM=quard_star
+cp -r $SHELL_FOLDER/output/opensbi/build/platform/quard_star/firmware/*.bin $SHELL_FOLDER/output/opensbi/
 
 # 生成sbi.dtb
 cd $SHELL_FOLDER/dts
 dtc -I dts -O dtb -o $SHELL_FOLDER/output/opensbi/quard_star_sbi.dtb quard_star_sbi.dts
 
 
-#编译trusted_domain
-if [ ! -d "$SHELL_FOLDER/output/trusted_domain" ]; then  
-mkdir $SHELL_FOLDER/output/trusted_domain
-fi  
-cd $SHELL_FOLDER/trusted_domain
-$CROSS_PREFIX-gcc  -x assembler-with-cpp -c startup.s -o $SHELL_FOLDER/output/trusted_domain/startup.o
-$CROSS_PREFIX-gcc  -nostartfiles -T./link.lds -Wl,-Map=$SHELL_FOLDER/output/trusted_domain/trusted_fw.map -Wl,--gc-sections $SHELL_FOLDER/output/trusted_domain/startup.o -o $SHELL_FOLDER/output/trusted_domain/trusted_fw.elf
-$CROSS_PREFIX-objcopy -O binary -S $SHELL_FOLDER/output/trusted_domain/trusted_fw.elf $SHELL_FOLDER/output/trusted_domain/trusted_fw.bin
-$CROSS_PREFIX-objdump --source --demangle --disassemble --reloc --wide $SHELL_FOLDER/output/trusted_domain/trusted_fw.elf > $SHELL_FOLDER/output/trusted_domain/trusted_fw.lst
+# Hart 7 FreeRTOS
+make -C "$SHELL_FOLDER/trusted_domain" CROSS_COMPILE="$CROSS_PREFIX-"
+if (( $(stat -c %s "$SHELL_FOLDER/output/trusted_domain/trusted_fw.bin") > 0x400000 )); then
+    echo "trusted_fw.bin 超过 4 MiB Flash 分区" >&2
+    exit 1
+fi
 
 # # 编译uboot
 # if [ ! -d "$SHELL_FOLDER/output/uboot" ]; then  
@@ -85,7 +84,7 @@ if [ ! -d "$SHELL_FOLDER/output/os" ]; then
 mkdir $SHELL_FOLDER/output/os
 fi
 cd $SHELL_FOLDER/os
-# 编译用户程序、easy-fs 镜像和内核
+# 编译用户程序并内嵌到内核
 make compile-commands
 make
 cp $SHELL_FOLDER/os/os.bin $SHELL_FOLDER/output/os/os.bin
@@ -117,6 +116,3 @@ dd of=fw.bin bs=1k conv=notrunc seek=4K if=$SHELL_FOLDER/output/trusted_domain/t
 #dd of=fw.bin bs=1k conv=notrunc seek=8K if=$SHELL_FOLDER/output/uboot/u-boot.bin
 # 写入 os.bin,地址偏移量为 1K*8K =  0x800000
 dd of=fw.bin bs=1k conv=notrunc seek=8K if=$SHELL_FOLDER/output/os/os.bin
-
-
-# os/Makefile creates or updates output/disk/fs.img without replacing user files.

@@ -14,13 +14,14 @@
 #include <timeros/memory.h>
 #include <timeros/riscv.h>
 #include <timeros/sbi.h>
-#include <timeros/stack.h>
 #include <timeros/stdio.h>
 #include <timeros/string.h>
 #include <timeros/syscall.h>
 #include <timeros/task.h>
-#include <timeros/virtio.h>
-#include <timeros/bio.h>
+#include <timeros/process.h>
+#include <timeros/sched.h>
+#include <timeros/uaccess.h>
+#include <timeros/poll.h>
 #include <timeros/fs.h>
 #include <timeros/irq.h>
 #include <timeros/waitqueue.h>

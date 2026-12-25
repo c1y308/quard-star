@@ -3,7 +3,9 @@
 
 #include <timeros/types.h>
 
-/*S模式的trap上下文*/
+/*S模式的 Trap 上下文*/
+// 用于用户态和内核态之间的切换
+/*用户态通用寄存器、sepc、sstatus、kernel_satp、kernel_sp、trap_handler*/
 typedef struct TrapContext {
 	reg_t x0;
 	reg_t ra;
@@ -46,7 +48,9 @@ typedef struct TrapContext {
 	reg_t trap_handler;    //内核中 trap handler 入口的虚拟地址
 }TrapContext;
 
-/* S模式的任务上下文 */
+
+/* S模式的任务上下文：用于内核态线程切换 */
+// ra、sp、s0～s11
 typedef struct TaskContext
 {
 	reg_t ra;
